@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super-Admin — EntreAutores</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E1014; --card: #161920; --input: #0B0D11; --ink: #F4EFE6; --muted: #9BA1AE;
+  --line: rgba(255,255,255,0.1); --accent: #C85A38; --green: #22C55E; --amber: #F59E0B; --red: #EF4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 24px 16px 60px 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.brand { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; }
+.badge-priv { font-family: 'Space Mono', monospace; font-size: 10.5px; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+.card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+input { width: 100%; background: var(--input); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; font-size: 13px; font-family: inherit; outline: none; }
+input:focus { border-color: var(--accent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  padding: 10px 16px; border-radius: 7px; border: 1px solid var(--line); background: #232732; color: var(--ink); cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-prim { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-prim:hover { background: #b14b2b; }
+.btn-green { background: #15803d; border-color: #15803d; color: #fff; }
+.btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+.btn-sm { padding: 6px 10px; font-size: 10px; }
+
+.login-box { max-width: 420px; margin: 70px auto; text-align: center; }
+.msg { font-family: 'Space Mono', monospace; font-size: 12px; margin-top: 12px; min-height: 18px; }
+.msg.err { color: #fca5a5; }
+.msg.ok { color: #86efac; }
+
+.cred-box {
+  background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 10px; padding: 16px; margin-top: 16px; display: none;
+}
+.cred-box pre {
+  background: var(--input); padding: 12px; border-radius: 6px; font-family: 'Space Mono', monospace;
+  font-size: 12px; white-space: pre-wrap; margin: 10px 0; border: 1px solid var(--line); color: #e2e8f0;
+}
+
+.autor-row {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+  background: rgba(255,255,255,0.02); display: flex; flex-direction: column; gap: 10px;
+}
+.autor-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pill-est { font-family: 'Space Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+.pill-act { background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+.pill-pau { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+.nota-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <span class="badge-priv">Super-Admin Privado</span>
+      <div class="brand">EntreAutores · Administración</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="index.html" class="btn btn-sm">Ver Portal</a>
+      <button class="btn btn-sm" id="btnSalir" style="display:none;" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginSec" class="card login-box">
+    <h2>Acceso Administrador</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Ingresá tu propiedad <strong>CLAVE_ADMIN</strong> configurada en Apps Script.</p>
+    <div style="text-align:left;margin-bottom:14px;">
+      <label for="inMasterPass">Clave Maestra</label>
+      <input type="password" id="inMasterPass" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')entrar()">
+    </div>
+    <button class="btn btn-prim" style="width:100%;" id="btnEntrar" onclick="entrar()">Entrar al Super-Admin</button>
+    <div class="msg err" id="loginMsg"></div>
+  </section>
+
+  <!-- PANEL -->
+  <main id="adminMain" style="display:none;">
+    <section class="card">
+      <h2>Crear nueva página de autor</h2>
+      <div class="grid2" style="margin-bottom:12px;">
+        <div>
+          <label for="newNombre">Nombre público del autor</label>
+          <input type="text" id="newNombre" placeholder="Ej: Juan Pérez" oninput="autoSlug(this.value)">
+        </div>
+        <div>
+          <label for="newSlug">Identificador de URL (slug)</label>
+          <input type="text" id="newSlug" placeholder="ej: juan-perez" oninput="this.value=limpiarSlug(this.value)">
+        </div>
+        <div>
+          <label for="newSub">Subtítulo / Género inicial (opcional)</label>
+          <input type="text" id="newSub" placeholder="Ej: Poesía contemporánea · Tucumán">
+        </div>
+        <div>
+          <label for="newNota">Nota privada (solo vos la ves)</label>
+          <input type="text" id="newNota" placeholder="Ej: Pagó $25.000 por MP el 04/12">
+        </div>
+      </div>
+      <button class="btn btn-prim" id="btnCrear" onclick="crearAutor()">✨ Crear página y generar clave</button>
+      <div class="msg" id="crearMsg"></div>
+
+      <div class="cred-box" id="credBox">
+        <strong style="color:#86efac;font-size:14px;">✓ ¡Página creada! Copiá este mensaje para mandarle al autor por WhatsApp:</strong>
+        <pre id="credTexto"></pre>
+        <button class="btn btn-green btn-sm" onclick="copiarCredenciales()">📋 Copiar mensaje para WhatsApp</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2 style="margin:0;">Autores registrados (<span id="countAutores">0</span>)</h2>
+        <button class="btn btn-sm" onclick="cargarLista()">↻ Actualizar lista</button>
+      </div>
+      <div id="listaAutores"></div>
+      <div class="msg" id="listaMsg"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+// ============================================================================
+// CONFIGURACIÓN (Pegá exactamente la misma URL /exec de Apps Script)
+// ============================================================================
+var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbwncV4BzPoiWwxKERympSEKHzDkDOojQhWrO6dvH9J3QmpwZnc9v6Q-V_qtyVWJTWMf/exec";
+var BASE_URL_PORTAL = ""; // Ej: "https://entreautores.com.ar" (si queda vacío usa tu carpeta/dominio actual)
+var USAR_URL_LIMPIA = false;
+
+var MASTER_KEY = "";
+
+function apiAdmin(fn, args, ok, fail) {
+  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
+    fail(new Error("Primero pegá tu URL /exec real en URL_BACKEND_EXEC dentro de admin.html."));
+    return;
+  }
+  fetch(URL_BACKEND_EXEC, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ fn: fn, args: args || [] })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res && res.exito) ok(res.data);
+    else fail(new Error((res && res.error) || "Error en el servidor."));
+  })
+  .catch(fail);
+}
+
+function limpiarSlug(txt) {
+  return String(txt || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().trim()
+    .replace(/[^a-z0-9-\s]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+function autoSlug(nombre) {
+  document.getElementById("newSlug").value = limpiarSlug(nombre);
+}
+
+function urlBase() {
+  if (BASE_URL_PORTAL) return BASE_URL_PORTAL.replace(/\/+$/, "");
+  return window.location.href.replace(/\/[^\/]*$/, "");
+}
+
+function linkPublico(slug) {
+  return USAR_URL_LIMPIA ? (urlBase() + "/" + slug) : (urlBase() + "/autor.html?a=" + encodeURIComponent(slug));
+}
+
+function linkPanel() {
+  return USAR_URL_LIMPIA ? (urlBase() + "/panel") : (urlBase() + "/panel.html");
+}
+
+function mostrarCredenciales(nombre, slug, clave, esReset) {
+  var box = document.getElementById("credBox");
+  var txt = (esReset ? "¡Hola " + nombre + "! Te generamos una nueva clave de acceso para tu página en EntreAutores:\n\n"
+                     : "¡Hola " + nombre + "! Ya quedó activa tu página oficial de autor en EntreAutores:\n\n") +
+            "🌐 Tu página pública:\n" + linkPublico(slug) + "\n\n" +
+            "🔐 Panel para cargar/editar tus datos, fotos y libros:\n" + linkPanel() + "\n" +
+            "• Identificador: " + slug + "\n" +
+            "• Clave: " + clave + "\n\n" +
+            "(Adentro del panel podés cambiar la clave por una que recuerdes fácil cuando quieras).";
+  document.getElementById("credTexto").textContent = txt;
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function copiarCredenciales() {
+  var txt = document.getElementById("credTexto").textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    document.getElementById("crearMsg").className = "msg ok";
+    document.getElementById("crearMsg").textContent = "✓ Mensaje copiado al portapapeles.";
+  });
+}
+
+function entrar() {
+  var pass = document.getElementById("inMasterPass").value;
+  var msg = document.getElementById("loginMsg");
+  if (!pass) { msg.textContent = "Ingresá tu clave maestra."; return; }
+  msg.textContent = "Verificando…";
+  document.getElementById("btnEntrar").disabled = true;
+
+  apiAdmin("adminListarAutores", [pass], function(lista) {
+    MASTER_KEY = pass;
+    sessionStorage.setItem("ea_master", pass);
+    document.getElementById("loginSec").style.display = "none";
+    document.getElementById("adminMain").style.display = "block";
+    document.getElementById("btnSalir").style.display = "inline-flex";
+    renderLista(lista);
+  }, function(err) {
+    document.getElementById("btnEntrar").disabled = false;
+    msg.textContent = err.message;
+  });
+}
+
+function cerrarSesion() {
+  MASTER_KEY = "";
+  sessionStorage.removeItem("ea_master");
+  location.reload();
+}
+
+function cargarLista() {
+  var msg = document.getElementById("listaMsg");
+  msg.className = "msg"; msg.textContent = "Actualizando…";
+  apiAdmin("adminListarAutores", [MASTER_KEY], function(lista) {
+    msg.textContent = "";
+    renderLista(lista);
+  }, function(err) {
+    msg.className = "msg err"; msg.textContent = err.message;
+  });
+}
+
+function crearAutor() {
+  var nombre = document.getElementById("newNombre").value.trim();
+  var slug = limpiarSlug(document.getElementById("newSlug").value);
+  var sub = document.getElementById("newSub").value.trim();
+  var nota = document.getElementById("newNota").value.trim();
+  var msg = document.getElementById("crearMsg");
+
+  if (!nombre || !slug) {
+    msg.className = "msg err"; msg.textContent = "Completá nombre e identificador."; return;
+  }
+  msg.className = "msg"; msg.textContent = "Creando página y clave…";
+  document.getElementById("btnCrear").disabled = true;
+
+  apiAdmin("adminCrearAutor", [MASTER_KEY, slug, nombre, sub, nota], function(res) {
+    document.getElementById("btnCrear").disabled = false;
+    msg.className = "msg ok"; msg.textContent = "✓ Autor creado correctamente.";
+    document.getElementById("newNombre").value = "";
+    document.getElementById("newSlug").value = "";
+    document.getElementById("newSub").value = "";
+    document.getElementById("newNota").value = "";
+    mostrarCredenciales(res.nombre, res.slug, res.claveInicial, false);
+    cargarLista();
+  }, function(err) {
+    document.getElementById("btnCrear").disabled = false;
+    msg.className = "msg err"; msg.textContent = err.message;
+  });
+}
+
+function crearEl(tag, cls, txt) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+
+function renderLista(lista) {
+  var cont = document.getElementById("listaAutores");
+  cont.innerHTML = "";
+  document.getElementById("countAutores").textContent = lista.length;
+
+  if (!lista.length) {
+    cont.appendChild(crearEl("p", "msg", "Todavía no hay autores cargados."));
+    return;
+  }
+
+  lista.forEach(function(a) {
+    var row = crearEl("div", "autor-row");
+    var top = crearEl("div", "autor-top");
+
+    var left = crearEl("div");
+    var tit = crearEl("strong", "", (a.nombre || a.slug) + " ");
+    tit.style.fontSize = "15px";
+    var badge = crearEl("span", "pill-est " + (a.estado === "ACTIVO" ? "pill-act" : "pill-pau"), a.estado);
+    var slugTxt = crearEl("div", "", "Identificador: " + a.slug + (a.subtitulo ? " · " + a.subtitulo : ""));
+    slugTxt.style.cssText = "font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:3px;";
+    left.appendChild(tit); left.appendChild(badge); left.appendChild(slugTxt);
+
+    var btns = crearEl("div");
+    btns.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+
+    var ver = crearEl("a", "btn btn-sm", "Ver página ↗");
+    ver.href = "autor.html?a=" + encodeURIComponent(a.slug);
+    ver.target = "_blank";
+
+    var toggle = crearEl("button", "btn btn-sm", a.estado === "ACTIVO" ? "⏸ Pausar" : "▶ Activar");
+    toggle.addEventListener("click", function() {
+      var nuevo = a.estado === "ACTIVO" ? "PAUSADO" : "ACTIVO";
+      apiAdmin("adminActualizarEstado", [MASTER_KEY, a.slug, nuevo, null], cargarLista, function(err) { alert(err.message); });
+    });
+
+    var reset = crearEl("button", "btn btn-sm", "🔑 Nueva clave");
+    reset.addEventListener("click", function() {
+      if (!confirm("¿Generar una nueva clave para " + a.nombre + "? La clave anterior dejará de funcionar.")) return;
+      apiAdmin("adminResetearClaveAutor", [MASTER_KEY, a.slug], function(res) {
+        mostrarCredenciales(a.nombre || a.slug, res.slug, res.claveNueva, true);
+      }, function(err) { alert(err.message); });
+    });
+
+    var del = crearEl("button", "btn btn-sm btn-danger", "🗑");
+    del.title = "Eliminar autor";
+    del.addEventListener("click", function() {
+      if (!confirm("¿Seguro que querés eliminar definitivamente a " + (a.nombre || a.slug) + "?")) return;
+      apiAdmin("adminEliminarAutor", [MASTER_KEY, a.slug], cargarLista, function(err) { alert(err.message); });
+    });
+
+    btns.appendChild(ver); btns.appendChild(toggle); btns.appendChild(reset); btns.appendChild(del);
+    top.appendChild(left); top.appendChild(btns);
+
+    var notaRow = crearEl("div", "nota-row");
+    var inNota = crearEl("input");
+    inNota.type = "text";
+    inNota.value = a.notaAdmin || "";
+    inNota.placeholder = "Nota privada sobre pago / observaciones…";
+    inNota.style.flex = "1";
+    var btnNota = crearEl("button", "btn btn-sm", "Guardar nota");
+    btnNota.addEventListener("click", function() {
+      btnNota.textContent = "Guardando…";
+      apiAdmin("adminActualizarEstado", [MASTER_KEY, a.slug, a.estado, inNota.value], function() {
+        btnNota.textContent = "✓ Guardada";
+        setTimeout(function() { btnNota.textContent = "Guardar nota"; }, 1800);
+      }, function(err) { alert(err.message); btnNota.textContent = "Guardar nota"; });
+    });
+    notaRow.appendChild(inNota); notaRow.appendChild(btnNota);
+
+    row.appendChild(top);
+    row.appendChild(notaRow);
+    cont.appendChild(row);
+  });
+}
+
+(function() {
+  var saved = sessionStorage.getItem("ea_master");
+  if (saved) {
+    document.getElementById("inMasterPass").value = saved;
+    entrar();
+  }
+})();
+</script>
+</body>
+</html>

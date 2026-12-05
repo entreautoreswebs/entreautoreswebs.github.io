@@ -7,26 +7,25 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #FAF8F4; --card: #FFFFFF; --soft: #F3EFE7; --ink: #181715; --muted: #646058;
   --line: rgba(24,23,21,0.12); --accent: #2C3E50; --terra: #8C4A32; --green: #15803D; --red: #B91C1C;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px 16px 70px 16px; line-height: 1.5; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px 16px 80px 16px; line-height: 1.5; }
 .wrap { max-width: 980px; margin: 0 auto; }
 
 .topbar {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-  padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+  padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line);
 }
 .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; }
 .eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: var(--terra); display: block; margin-bottom: 4px; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin-bottom: 18px; }
 .card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; margin-bottom: 14px; }
-.card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 10px; }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
@@ -52,6 +51,8 @@ textarea { resize: vertical; min-height: 82px; line-height: 1.48; }
 .btn-prim:hover { background: var(--terra); border-color: var(--terra); color: #fff; }
 .btn-save { background: var(--green); border-color: var(--green); color: #fff; }
 .btn-save:hover { background: #166534; }
+.btn-demo { background: #F5EFE6; border-color: #C85A38; color: #8C4A32; }
+.btn-demo:hover { background: #C85A38; color: #fff; }
 .btn-danger { background: #FEF2F2; border-color: #FECACA; color: var(--red); }
 .btn-sm { padding: 7px 11px; font-size: 10px; }
 button:disabled { opacity: .55; cursor: wait; }
@@ -61,6 +62,11 @@ button:disabled { opacity: .55; cursor: wait; }
 .pass-eye {
   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
   background: transparent; border: none; cursor: pointer; font-size: 13px; color: var(--muted);
+}
+
+.demo-bar {
+  background: var(--soft); border: 1px dashed rgba(140,74,50,0.45); border-radius: 10px;
+  padding: 11px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
 }
 
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -75,10 +81,43 @@ button:disabled { opacity: .55; cursor: wait; }
 .temas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .tema-opt {
   border: 2px solid var(--line); border-radius: 9px; padding: 10px; cursor: pointer;
-  display: flex; align-items: center; gap: 9px; background: var(--card); font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; gap: 9px; background: var(--card); font-size: 12px; font-weight: 600; transition: .15s;
 }
 .tema-opt.selected { border-color: var(--terra); background: var(--soft); }
 .swatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+
+/* VISTA PREVIA EN VIVO DEL TEMA */
+.theme-live-box {
+  border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid rgba(128,128,128,0.25);
+  transition: background .25s ease, color .25s ease;
+  --pv-bg: #F7F4EE; --pv-surf: #FFFFFF; --pv-ink: #181715; --pv-media: #5C574F; --pv-ac: #8C4A32; --pv-btn-txt: #FFFFFF;
+  background: var(--pv-bg); color: var(--pv-ink);
+}
+.theme-live-box[data-pv="grafito"] { --pv-bg: #121316; --pv-surf: rgba(255,255,255,0.05); --pv-ink: #F4EFE6; --pv-media: #A39E94; --pv-ac: #C85A38; --pv-btn-txt: #FFFFFF; }
+.theme-live-box[data-pv="blanco"]  { --pv-bg: #FFFFFF; --pv-surf: #F4F4F5; --pv-ink: #111113; --pv-media: #52525B; --pv-ac: #18181B; --pv-btn-txt: #FFFFFF; }
+.theme-live-box[data-pv="pizarra"] { --pv-bg: #101722; --pv-surf: rgba(255,255,255,0.05); --pv-ink: #F1F5F9; --pv-media: #9BA7B8; --pv-ac: #C9A25F; --pv-btn-txt: #101722; }
+.theme-live-box[data-pv="musgo"]   { --pv-bg: #141D18; --pv-surf: rgba(255,255,255,0.05); --pv-ink: #EFF3EE; --pv-media: #9EAE9E; --pv-ac: #84A98C; --pv-btn-txt: #141D18; }
+
+.pv-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pv-avatar {
+  width: 66px; height: 76px; border-radius: 10px; overflow: hidden; background: var(--pv-surf);
+  border: 1px solid rgba(128,128,128,0.28); display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--pv-ac); flex-shrink: 0;
+}
+.pv-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pv-eyebrow { font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--pv-ac); margin-bottom: 3px; }
+.pv-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; line-height: 1.05; color: var(--pv-ink); }
+.pv-sub { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--pv-media); margin-top: 3px; }
+.pv-bio { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.45; color: var(--pv-ink); margin: 12px 0; opacity: 0.92; }
+.pv-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.pv-btn-ac {
+  background: var(--pv-ac); color: var(--pv-btn-txt); padding: 7px 13px; border-radius: 6px;
+  font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase;
+}
+.pv-btn-out {
+  border: 1px solid rgba(128,128,128,0.4); color: var(--pv-ink); padding: 7px 13px; border-radius: 6px;
+  font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase;
+}
 
 .img-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .thumb-preview {
@@ -88,25 +127,21 @@ button:disabled { opacity: .55; cursor: wait; }
 }
 .thumb-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.item-box {
-  border: 1px solid var(--line); border-radius: 10px; padding: 15px; margin-bottom: 12px; background: #FDFCFA;
-}
+.item-box { border: 1px solid var(--line); border-radius: 10px; padding: 15px; margin-bottom: 12px; background: #FDFCFA; }
 .item-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
 
 .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
 .gal-card { position: relative; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); }
 .gal-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gal-del {
-  position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.72); color: #fff;
-  border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 12px;
-}
+.gal-del { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.72); color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 12px; }
 
 .msg { font-family: 'Space Mono', monospace; font-size: 11.5px; margin-top: 8px; min-height: 18px; }
 .msg.err { color: var(--red); }
 .msg.ok { color: var(--green); }
 .hint { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
 .save-bar-bottom {
-  position: sticky; bottom: 12px; z-index: 30; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+  position: sticky; bottom: 12px; z-index: 30; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
   border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
@@ -129,12 +164,11 @@ button:disabled { opacity: .55; cursor: wait; }
     </div>
   </header>
 
-  <!-- LOGIN -->
   <section id="loginSec" class="card login-box">
     <h2>Ingresar a mi panel</h2>
     <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Escribí el identificador de tu página y tu clave de acceso privada.</p>
     <div class="field">
-      <label for="inSlug">Identificador (ej: juan-perez)</label>
+      <label for="inSlug">Identificador (ej: lucia-mendez)</label>
       <input type="text" id="inSlug" placeholder="lucia-mendez" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')">
     </div>
     <div class="field">
@@ -148,8 +182,14 @@ button:disabled { opacity: .55; cursor: wait; }
     <div class="msg err" id="loginMsg"></div>
   </section>
 
-  <!-- EDITOR -->
   <main id="editorMain" style="display:none;">
+    <div class="demo-bar">
+      <div style="font-size:12px;color:var(--muted);">
+        <strong style="color:var(--ink);">¿Querés probar todos los módulos llenos de una vez?</strong> Cargá la config completa de prueba y tocá Guardar.
+      </div>
+      <button type="button" class="btn btn-demo btn-sm" onclick="cargarConfigCompletaPrueba()">🧪 Cargar Config Completísima de Prueba</button>
+    </div>
+
     <div class="tabs">
       <button class="tab-btn active" onclick="abrirTab('tabPerfil', this)">1. Perfil &amp; Tema</button>
       <button class="tab-btn" onclick="abrirTab('tabRedes', this)">2. Contacto &amp; Redes</button>
@@ -158,21 +198,36 @@ button:disabled { opacity: .55; cursor: wait; }
       <button class="tab-btn" onclick="abrirTab('tabMedios', this)">5. Medios &amp; Clave</button>
     </div>
 
-    <!-- TAB 1: PERFIL Y TEMA -->
     <section id="tabPerfil" class="tab-pane active">
       <div class="card">
         <h2>Paleta visual de tu página</h2>
         <div class="temas-grid" id="temasGrid"></div>
 
-        <h2 style="margin-top:14px;">Datos principales</h2>
+        <div class="theme-live-box" id="themeLiveBox" data-pv="marfil">
+          <div class="pv-head">
+            <div class="pv-avatar" id="pvAvatar">LM</div>
+            <div style="flex:1;min-width:180px;">
+              <div class="pv-eyebrow">Vista previa en vivo del estilo elegido</div>
+              <div class="pv-title" id="pvNombre">Lucía Méndez</div>
+              <div class="pv-sub" id="pvSub">Novela negra y suspenso</div>
+            </div>
+          </div>
+          <p class="pv-bio" id="pvBio">Así se combinan tu fondo, la tipografía y el color de acento en la página pública.</p>
+          <div class="pv-btns">
+            <span class="pv-btn-ac">WhatsApp directo</span>
+            <span class="pv-btn-out">Ver Libros ↓</span>
+          </div>
+        </div>
+
+        <h2>Datos principales</h2>
         <div class="grid2">
           <div class="field">
             <label for="edNombre">Nombre artístico / público</label>
-            <input type="text" id="edNombre" maxlength="80">
+            <input type="text" id="edNombre" maxlength="80" oninput="actualizarVistaPrevia()">
           </div>
           <div class="field">
             <label for="edSub">Subtítulo (Género, ciudad o frase breve)</label>
-            <input type="text" id="edSub" maxlength="120" placeholder="Ej: Novela negra y suspenso · Tucumán">
+            <input type="text" id="edSub" maxlength="120" placeholder="Ej: Novela negra y suspenso · Tucumán" oninput="actualizarVistaPrevia()">
           </div>
         </div>
 
@@ -186,14 +241,14 @@ button:disabled { opacity: .55; cursor: wait; }
                 <button type="button" class="btn btn-sm" onclick="document.getElementById('fileFoto').click()">📷 Subir desde PC / Celu</button>
                 <button type="button" class="btn btn-sm" onclick="limpiarFotoCampo('edFotoUrl', 'prevFoto')">Quitar</button>
               </div>
-              <input type="url" id="edFotoUrl" placeholder="O pegá enlace directo (https://...)" oninput="actualizarThumb('edFotoUrl','prevFoto')">
+              <input type="url" id="edFotoUrl" placeholder="O pegá enlace directo (https://...)" oninput="actualizarThumb('edFotoUrl','prevFoto');actualizarVistaPrevia();">
             </div>
           </div>
         </div>
 
         <div class="field">
           <label for="edBioCorta">Presentación corta (aparece arriba al lado de tu foto · máx. 500 caracteres)</label>
-          <textarea id="edBioCorta" maxlength="500" style="min-height:70px;"></textarea>
+          <textarea id="edBioCorta" maxlength="500" style="min-height:70px;" oninput="actualizarVistaPrevia()"></textarea>
         </div>
 
         <div class="field">
@@ -203,7 +258,6 @@ button:disabled { opacity: .55; cursor: wait; }
       </div>
     </section>
 
-    <!-- TAB 2: CONTACTO Y REDES -->
     <section id="tabRedes" class="tab-pane">
       <div class="card">
         <h2>Contacto directo</h2>
@@ -211,7 +265,7 @@ button:disabled { opacity: .55; cursor: wait; }
           <div class="field">
             <label for="edWa">WhatsApp de contacto / ventas</label>
             <input type="text" id="edWa" maxlength="30" placeholder="5493816545858">
-            <div class="hint">Código de país + área + número, todo junto sin + ni espacios (ej. 5493816545858).</div>
+            <div class="hint">Código de país + área + número, todo junto sin + ni espacios.</div>
           </div>
           <div class="field">
             <label for="edEmail">Email público de contacto</label>
@@ -220,7 +274,7 @@ button:disabled { opacity: .55; cursor: wait; }
         </div>
 
         <h2 style="margin-top:16px;">Tus redes sociales</h2>
-        <p class="hint" style="margin-bottom:12px;">Pegá el enlace completo (empezando con https://) solo en las redes que quieras mostrar.</p>
+        <p class="hint" style="margin-bottom:12px;">Pegá el enlace completo (con https://) solo en las redes que quieras mostrar.</p>
         <div class="grid2">
           <div class="field"><label for="redIg">Instagram</label><input type="url" id="redIg" placeholder="https://instagram.com/tuusuario"></div>
           <div class="field"><label for="redTh">Threads</label><input type="url" id="redTh" placeholder="https://threads.net/@tuusuario"></div>
@@ -234,7 +288,6 @@ button:disabled { opacity: .55; cursor: wait; }
       </div>
     </section>
 
-    <!-- TAB 3: LIBROS -->
     <section id="tabLibros" class="tab-pane">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -248,7 +301,6 @@ button:disabled { opacity: .55; cursor: wait; }
       </div>
     </section>
 
-    <!-- TAB 4: ESCRITOS, BITÁCORA Y GALERÍA -->
     <section id="tabObra" class="tab-pane">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -284,7 +336,6 @@ button:disabled { opacity: .55; cursor: wait; }
       </div>
     </section>
 
-    <!-- TAB 5: MEDIOS Y SEGURIDAD -->
     <section id="tabMedios" class="tab-pane">
       <div class="card">
         <h2>Radio, Podcast &amp; Video</h2>
@@ -309,38 +360,31 @@ button:disabled { opacity: .55; cursor: wait; }
       <div class="card">
         <h2>Cambiar mi clave privada</h2>
         <div class="grid2">
-          <div class="field">
-            <label for="newPass1">Nueva clave (mínimo 6 caracteres)</label>
-            <input type="password" id="newPass1" placeholder="Nueva contraseña">
-          </div>
-          <div class="field">
-            <label for="newPass2">Repetir nueva clave</label>
-            <input type="password" id="newPass2" placeholder="Repetir contraseña">
-          </div>
+          <div class="field"><label for="newPass1">Nueva clave (mínimo 6 caracteres)</label><input type="password" id="newPass1" placeholder="Nueva contraseña"></div>
+          <div class="field"><label for="newPass2">Repetir nueva clave</label><input type="password" id="newPass2" placeholder="Repetir contraseña"></div>
         </div>
         <button type="button" class="btn" id="btnPass" onclick="cambiarClave()">🔒 Actualizar clave de acceso</button>
         <div class="msg" id="passMsg"></div>
       </div>
     </section>
 
-    <!-- BARRA FLOTANTE DE GUARDADO -->
     <div class="save-bar-bottom">
       <div class="msg" id="saveMsg" style="margin:0;">Editá tranquilo y tocá Guardar para publicar los cambios.</div>
-      <button type="button" class="btn btn-save" id="btnGuardar" onclick="guardarTodo()">💾 Guardar y Publicar Cambios</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a id="btnVerAbajo" href="#" target="_blank" class="btn btn-sm">Ver mi página ↗</a>
+        <button type="button" class="btn btn-save" id="btnGuardar" onclick="guardarTodo()">💾 Guardar y Publicar Cambios</button>
+      </div>
     </div>
   </main>
 </div>
 
 <script>
-// ============================================================================
-// CONFIGURACIÓN (Pegá exactamente la misma URL /exec que en los otros archivos)
-// ============================================================================
 var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbwncV4BzPoiWwxKERympSEKHzDkDOojQhWrO6dvH9J3QmpwZnc9v6Q-V_qtyVWJTWMf/exec";
 var NOMBRE_PORTAL = "EntreAutores";
 var USAR_URL_LIMPIA = false;
 
 var TEMAS_LISTA = [
-  { id: "marfil",  nombre: "Marfil Clásico",  bg: "#F7F4EE", ac: "#8C4A32" },
+  { id: "marfil",  nombre: "Marfil Clásico",   bg: "#F7F4EE", ac: "#8C4A32" },
   { id: "grafito", nombre: "Grafito Nocturno", bg: "#121316", ac: "#C85A38" },
   { id: "blanco",  nombre: "Blanco Puro",      bg: "#FFFFFF", ac: "#18181B" },
   { id: "pizarra", nombre: "Azul Pizarra",     bg: "#101722", ac: "#C9A25F" },
@@ -349,33 +393,9 @@ var TEMAS_LISTA = [
 
 var AUTH_SLUG = "";
 var AUTH_CLAVE = "";
-var STATE = {
-  tema: "marfil",
-  libros: [],
-  escritos: [],
-  bitacora: [],
-  galeria: [],
-  prensa: []
-};
+var STATE = { tema: "marfil", libros: [], escritos: [], bitacora: [], galeria: [], prensa: [] };
 
 function apiPanel(fn, args, ok, fail) {
-  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
-    if (fn === "loginYLeerAutor" && args[0] === "lucia-mendez" && args[1] === "DEMO-2026") {
-      ok({
-        slug: "lucia-mendez", nombre: "Lucía Méndez", subtitulo: "Novela negra y suspenso · Córdoba",
-        tema: "marfil", bioCorta: "Narradora cordobesa. Explora los bordes de la memoria.", bioCompleta: "Trayectoria de muestra.",
-        fotoUrl: "", whatsapp: "5493510000000", emailPublico: "",
-        redes: { instagram: "https://instagram.com/", threads: "https://threads.net/", x: "https://x.com/" },
-        libros: [{ titulo: "La casa del dique", estado_badge: "Disponible", precio: "$14.000 ARS", portada_url: "", sinopsis_corta: "Un verano seco deja al descubierto los cimientos...", sinopsis_larga: "", btn1_texto: "Comprar en Amazon", btn1_url: "https://www.amazon.com/", btn2_texto: "Pedir por WhatsApp", btn2_url: "" }],
-        escritos: [{ titulo: "Capítulo 1", texto: "El agua bajó tres metros antes de febrero." }],
-        bitacora: [], galeria: [], prensa: [], radioTexto: "", radioUrl: "", videoUrl: ""
-      });
-      return;
-    }
-    fail(new Error("Falta conectar URL_BACKEND_EXEC para guardar cambios reales."));
-    return;
-  }
-
   fetch(URL_BACKEND_EXEC, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -404,6 +424,11 @@ function abrirTab(tabId, btn) {
 function urlSegura(url) {
   var u = String(url || "").trim();
   return /^https?:\/\//i.test(u) ? u : "";
+}
+
+function inicialesDe(nombre) {
+  var p = String(nombre || "A").trim().split(/\s+/);
+  return p.length === 1 ? p[0].slice(0, 2).toUpperCase() : (p[0].charAt(0) + p[p.length - 1].charAt(0)).toUpperCase();
 }
 
 function crearEl(tag, cls, txt) {
@@ -442,7 +467,9 @@ function entrar() {
     cargarDatosEnFormulario(data);
     document.getElementById("loginSec").style.display = "none";
     document.getElementById("editorMain").style.display = "block";
-    document.getElementById("btnVerPagina").href = miUrlPublica();
+    var pubUrl = miUrlPublica();
+    document.getElementById("btnVerPagina").href = pubUrl;
+    document.getElementById("btnVerAbajo").href = pubUrl;
     document.getElementById("btnVerPagina").style.display = "inline-flex";
     document.getElementById("btnCopiarLink").style.display = "inline-flex";
     document.getElementById("btnSalir").style.display = "inline-flex";
@@ -458,6 +485,28 @@ function cerrarSesion() {
   location.reload();
 }
 
+function actualizarVistaPrevia() {
+  var box = document.getElementById("themeLiveBox");
+  box.setAttribute("data-pv", STATE.tema || "marfil");
+
+  var nom = document.getElementById("edNombre").value.trim() || "Tu Nombre de Autor";
+  var sub = document.getElementById("edSub").value.trim() || "Género · Ciudad";
+  var bio = document.getElementById("edBioCorta").value.trim() || "Así se ven tu fondo, tipografía y botón principal en este tema.";
+  var foto = urlSegura(document.getElementById("edFotoUrl").value);
+
+  document.getElementById("pvNombre").textContent = nom;
+  document.getElementById("pvSub").textContent = sub;
+  document.getElementById("pvBio").textContent = bio;
+
+  var av = document.getElementById("pvAvatar");
+  av.innerHTML = "";
+  if (foto) {
+    var im = crearEl("img"); im.src = foto; av.appendChild(im);
+  } else {
+    av.textContent = inicialesDe(nom);
+  }
+}
+
 function renderTemas() {
   var grid = document.getElementById("temasGrid");
   grid.innerHTML = "";
@@ -467,7 +516,14 @@ function renderTemas() {
     sw.style.background = "linear-gradient(135deg, " + t.bg + " 55%, " + t.ac + " 55%)";
     btn.appendChild(sw);
     btn.appendChild(crearEl("span", "", t.nombre));
-    btn.addEventListener("click", function() { STATE.tema = t.id; renderTemas(); });
+    btn.addEventListener("click", function() {
+      STATE.tema = t.id;
+      renderTemas();
+      actualizarVistaPrevia();
+      var sm = document.getElementById("saveMsg");
+      sm.className = "msg";
+      sm.textContent = "Tema cambiado a «" + t.nombre + "». Tocá «Guardar y Publicar Cambios» para aplicarlo afuera.";
+    });
     grid.appendChild(btn);
   });
 }
@@ -476,19 +532,16 @@ function actualizarThumb(inputId, prevId) {
   var prev = document.getElementById(prevId);
   var url = urlSegura(document.getElementById(inputId).value);
   prev.innerHTML = "";
-  if (url) {
-    var img = crearEl("img"); img.src = url; prev.appendChild(img);
-  } else {
-    prev.textContent = "Sin foto";
-  }
+  if (url) { var img = crearEl("img"); img.src = url; prev.appendChild(img); }
+  else { prev.textContent = "Sin foto"; }
 }
 
 function limpiarFotoCampo(inputId, prevId) {
   document.getElementById(inputId).value = "";
   actualizarThumb(inputId, prevId);
+  actualizarVistaPrevia();
 }
 
-// Compresor ligero de imagen (no cuelga PCs ni celulares; baja siempre a < 300 KB antes de mandar a Drive)
 function comprimirImagen(file, maxDim) {
   return new Promise(function(resolve, reject) {
     var reader = new FileReader();
@@ -501,13 +554,8 @@ function comprimirImagen(file, maxDim) {
         var c = document.createElement("canvas");
         c.width = w; c.height = h;
         c.getContext("2d").drawImage(img, 0, 0, w, h);
-
-        var dataUrl = c.toDataURL("image/jpeg", 0.82);
-        var b64 = dataUrl.split(",")[1];
-        if (b64.length > 420000) {
-          dataUrl = c.toDataURL("image/jpeg", 0.65);
-          b64 = dataUrl.split(",")[1];
-        }
+        var b64 = c.toDataURL("image/jpeg", 0.82).split(",")[1];
+        if (b64.length > 420000) b64 = c.toDataURL("image/jpeg", 0.65).split(",")[1];
         resolve(b64);
       };
       img.onerror = function() { reject(new Error("Archivo de imagen inválido.")); };
@@ -525,15 +573,13 @@ function subirArchivoADrive(file, maxDim, prefijo, okCb) {
   comprimirImagen(file, maxDim).then(function(b64) {
     apiPanel("subirImagenAutor", [AUTH_SLUG, AUTH_CLAVE, b64, "image/jpeg", prefijo], function(driveUrl) {
       status.className = "msg ok";
-      status.textContent = "✓ Imagen subida. Recordá tocar «Guardar y Publicar Cambios».";
+      status.textContent = "✓ Imagen subida. Tocá «Guardar y Publicar Cambios» abajo.";
       okCb(driveUrl);
     }, function(err) {
-      status.className = "msg err";
-      status.textContent = err.message;
+      status.className = "msg err"; status.textContent = err.message;
     });
   }).catch(function(err) {
-    status.className = "msg err";
-    status.textContent = err.message;
+    status.className = "msg err"; status.textContent = err.message;
   });
 }
 
@@ -543,6 +589,7 @@ function subirFotoCampo(ev, inputId, prevId, prefijo, maxDim) {
   subirArchivoADrive(f, maxDim, prefijo, function(url) {
     document.getElementById(inputId).value = url;
     actualizarThumb(inputId, prevId);
+    actualizarVistaPrevia();
   });
 }
 
@@ -584,11 +631,133 @@ function cargarDatosEnFormulario(d) {
   renderBitacoraEditor();
   renderGaleriaEditor();
   renderPrensaEditor();
+  actualizarVistaPrevia();
 }
 
-// ============================================================================
-// RENDERIZADO DE LISTAS DINÁMICAS (SIN innerHTML SOBRE DATOS)
-// ============================================================================
+function cargarConfigCompletaPrueba() {
+  if (!confirm("¿Cargar un perfil de prueba completísimo en todas las pestañas? (Después tocá Guardar abajo para verlo en la página pública).")) return;
+
+  cargarDatosEnFormulario({
+    nombre: "Lucía Méndez",
+    subtitulo: "Novela negra, suspenso gótico y crónica · Córdoba / Tucumán",
+    tema: "grafito",
+    fotoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ea/AlfosinaStorni.jpg",
+    bioCorta: "Narradora y cronista argentina. Explora los bordes de la memoria, los pueblos chicos y las verdades que laten debajo del silencio.",
+    bioCompleta: "Lucía Méndez nació en Córdoba en 1989 y creció rodeada de viejos diarios locales y relatos de sobremesa.\n\nPublicó tres novelas de suspenso psicológico y crónicas culturales en medios independientes de Argentina y España. Su primera obra, «Cenizas en la sierra», agotó dos ediciones independientes antes de llegar al catálogo digital.\n\nActualmente prepara el lanzamiento de «La niebla del dique» y coordina ciclos de lectura nocturna.",
+    whatsapp: "5493816545858",
+    emailPublico: "contacto@entreautores.com.ar",
+    redes: {
+      instagram: "https://www.instagram.com/instagram/",
+      threads:   "https://www.threads.net/@threads",
+      tiktok:    "https://www.tiktok.com/@tiktok",
+      x:         "https://x.com/X",
+      facebook:  "https://www.facebook.com/",
+      youtube:   "https://www.youtube.com/@FundacionJuanMarch",
+      goodreads: "https://www.goodreads.com/",
+      web:       "https://entreautoreswebs.github.io/"
+    },
+    radioTexto: "Conversaciones de Literatura — Ciclo en Spotify",
+    radioUrl: "https://open.spotify.com/show/17uhaPMDTV3w8DHlJlAMx3",
+    videoUrl: "https://www.youtube.com/watch?v=4a5MUKKIJa8",
+    libros: [
+      {
+        titulo: "La niebla del dique",
+        estado_badge: "Preventa 2027",
+        precio: "$18.500 ARS",
+        portada_url: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Free_antique_leather_book_cover_texture_for_layers_%282978544161%29.jpg",
+        sinopsis_corta: "Un verano seco deja al descubierto los cimientos de una vieja estancia sumergida, y con ellos un cuaderno que nadie reclamó en treinta años.",
+        sinopsis_larga: "Un verano seco deja al descubierto los cimientos de una vieja estancia sumergida, y con ellos un cuaderno que nadie reclamó en treinta años.\n\nClara regresa al valle solo para vender la propiedad de su tía, pero cada página del cuaderno apunta a nombres que todavía caminan por la plaza del pueblo.",
+        btn1_texto: "Reservar en Mercado Libre",
+        btn1_url: "https://www.mercadolibre.com.ar/",
+        btn2_texto: "Reservar por WhatsApp",
+        btn2_url: ""
+      },
+      {
+        titulo: "Cenizas en la sierra",
+        estado_badge: "Disponible",
+        precio: "$14.000 ARS / USD 4.99",
+        portada_url: "https://upload.wikimedia.org/wikipedia/commons/a/a8/Free_vintage_antique_leather_book_cover_texture_for_layers_%282981931138%29.jpg",
+        sinopsis_corta: "Después del incendio de 1998, dos hermanos que no se hablan desde la infancia se reencuentran frente a una puerta cerrada.",
+        sinopsis_larga: "Después del incendio de 1998, dos hermanos que no se hablan desde la infancia se reencuentran frente a una puerta cerrada.\n\nUn thriller íntimo sobre la lealtad, la culpa heredada y lo que elegimos olvidar para seguir viviendo.",
+        btn1_texto: "Comprar en Amazon",
+        btn1_url: "https://www.amazon.com/",
+        btn2_texto: "Pedir ejemplar impreso",
+        btn2_url: ""
+      },
+      {
+        titulo: "Cartas sin remitente",
+        estado_badge: "E-book",
+        precio: "$6.500 ARS",
+        portada_url: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Old_Book.JPG",
+        sinopsis_corta: "Doce relatos breves unidos por una valija encontrada en un depósito ferroviario del norte argentino.",
+        sinopsis_larga: "Doce relatos breves unidos por una valija encontrada en un depósito ferroviario del norte argentino. Cuentos de atmósfera asfixiante y finales secos.",
+        btn1_texto: "Leer en Kindle / Amazon",
+        btn1_url: "https://www.amazon.com/",
+        btn2_texto: "",
+        btn2_url: ""
+      }
+    ],
+    escritos: [
+      {
+        titulo: "Capítulo 1 · La bajante",
+        texto: "El agua bajó tres metros antes de febrero.\n\nNadie en el pueblo quiso acercarse a la orilla hasta que apareció la primera ventana de hierro oxidado asomando entre el barro seco."
+      },
+      {
+        titulo: "Poema IV · Inventario",
+        texto: "Quedan sobre la mesa tres llaves sin cerradura,\nuna libreta con la tapa partida\ny el hábito terco de mirar hacia atrás\ncada vez que cruza un tren de carga."
+      },
+      {
+        titulo: "Escena descartada · El pasillo",
+        texto: "—No hace falta que entres —dijo sin soltar el picaporte.\n\nEl pasillo le resultaba interminable; con la vista clavada en las baldosas, cada paso le pesaba en el alma."
+      }
+    ],
+    bitacora: [
+      {
+        titulo: "La máquina portátil de 1952",
+        imagen_url: "https://upload.wikimedia.org/wikipedia/commons/6/6c/TheFaulknerPortable.jpg",
+        descripcion: "Escritorio donde se redactó el primer borrador de Cenizas en la sierra durante el invierno de 2023."
+      },
+      {
+        titulo: "Manuscrito original y firma",
+        imagen_url: "https://upload.wikimedia.org/wikipedia/commons/7/71/Firma_Alfonsina_Storni.jpg",
+        descripcion: "Anotaciones al margen y trazos originales de la investigación de archivo para La niebla del dique."
+      },
+      {
+        titulo: "Edición de bolsillo 1920",
+        imagen_url: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Old_Book.JPG",
+        descripcion: "Volumen antiguo rescatado en librería de usados que inspiró la estructura epistolar de Cartas sin remitente."
+      }
+    ],
+    galeria: [
+      "https://upload.wikimedia.org/wikipedia/commons/e/ea/AlfosinaStorni.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6c/TheFaulknerPortable.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c3/Old_Book.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/7/71/Firma_Alfonsina_Storni.jpg"
+    ],
+    prensa: [
+      {
+        medio: "Infobae Cultura",
+        titulo: "El detrás de escena de la escritura y cómo nacen las historias",
+        url: "https://www.infobae.com/"
+      },
+      {
+        medio: "Fundación Juan March",
+        titulo: "Entre el terror y la realidad: entrevista sobre narrativa actual",
+        url: "https://www.march.es/es/palma/actividades/mariana-enriquez"
+      },
+      {
+        medio: "Spotify Podcast",
+        titulo: "Charla abierta sobre procesos creativos y edición independiente",
+        url: "https://open.spotify.com/show/17uhaPMDTV3w8DHlJlAMx3"
+      }
+    ]
+  });
+
+  var sm = document.getElementById("saveMsg");
+  sm.className = "msg ok";
+  sm.textContent = "✓ ¡Config completísima cargada! Podés probar los 5 colores arriba y tocar «Guardar y Publicar Cambios» para verla completa.";
+}
+
 function makeInput(val, ph, maxL, onInput) {
   var inp = document.createElement("input");
   inp.type = "text"; inp.value = val || ""; inp.placeholder = ph || "";
@@ -612,7 +781,6 @@ function wrapField(lblTxt, ctrlEl) {
   return f;
 }
 
-// --- LIBROS ---
 function agregarLibro() {
   if (STATE.libros.length >= 8) { alert("Máximo 8 libros."); return; }
   STATE.libros.push({ titulo: "", estado_badge: "Disponible", precio: "", portada_url: "", sinopsis_corta: "", sinopsis_larga: "", btn1_texto: "Conseguir ejemplar", btn1_url: "", btn2_texto: "Pedir por WhatsApp", btn2_url: "" });
@@ -628,18 +796,15 @@ function renderLibrosEditor() {
     var box = crearEl("div", "item-box");
     var head = crearEl("div", "item-head");
     head.appendChild(crearEl("strong", "", "Libro #" + (idx + 1)));
-    var del = crearEl("button", "btn btn-sm btn-danger", "Quitar");
-    del.type = "button";
+    var del = crearEl("button", "btn btn-sm btn-danger", "Quitar"); del.type = "button";
     del.addEventListener("click", function() { STATE.libros.splice(idx, 1); renderLibrosEditor(); });
-    head.appendChild(del);
-    box.appendChild(head);
+    head.appendChild(del); box.appendChild(head);
 
     var g1 = crearEl("div", "grid2");
     g1.appendChild(wrapField("Título del libro", makeInput(lb.titulo, "Ej: La casa del dique", 120, function(v) { lb.titulo = v; })));
-    g1.appendChild(wrapField("Etiqueta de estado (ej: Disponible, Preventa, Novedad)", makeInput(lb.estado_badge, "Disponible", 40, function(v) { lb.estado_badge = v; })));
+    g1.appendChild(wrapField("Estado (ej: Disponible, Preventa, Próximamente)", makeInput(lb.estado_badge, "Disponible", 40, function(v) { lb.estado_badge = v; })));
     g1.appendChild(wrapField("Precio visible (opcional)", makeInput(lb.precio, "Ej: $14.000 ARS / USD 4.99", 50, function(v) { lb.precio = v; })));
 
-    // Portada con subida a Drive
     var portField = crearEl("div", "field");
     portField.appendChild(crearEl("label", "", "Portada del libro"));
     var imgRow = crearEl("div", "img-row");
@@ -666,21 +831,20 @@ function renderLibrosEditor() {
     g1.appendChild(portField);
     box.appendChild(g1);
 
-    box.appendChild(wrapField("Sinopsis corta (en la tarjeta del catálogo)", makeTextarea(lb.sinopsis_corta, "2 o 3 líneas de gancho…", 350, function(v) { lb.sinopsis_corta = v; })));
-    box.appendChild(wrapField("Sinopsis extendida (al abrir el libro)", makeTextarea(lb.sinopsis_larga, "Texto completo de contratapa…", 2000, function(v) { lb.sinopsis_larga = v; })));
+    box.appendChild(wrapField("Sinopsis corta (en tarjeta)", makeTextarea(lb.sinopsis_corta, "2 o 3 líneas…", 350, function(v) { lb.sinopsis_corta = v; })));
+    box.appendChild(wrapField("Sinopsis extendida (al abrir)", makeTextarea(lb.sinopsis_larga, "Texto completo…", 2000, function(v) { lb.sinopsis_larga = v; })));
 
     var g2 = crearEl("div", "grid2");
     g2.appendChild(wrapField("Botón 1 · Texto", makeInput(lb.btn1_texto, "Ej: Comprar en Amazon", 40, function(v) { lb.btn1_texto = v; })));
     g2.appendChild(wrapField("Botón 1 · Enlace (https://...)", makeInput(lb.btn1_url, "https://amazon.com/...", 600, function(v) { lb.btn1_url = v; })));
-    g2.appendChild(wrapField("Botón 2 · Texto (opcional)", makeInput(lb.btn2_texto, "Ej: Pedir ejemplar por WhatsApp", 40, function(v) { lb.btn2_texto = v; })));
-    g2.appendChild(wrapField("Botón 2 · Enlace (si lo dejás vacío abre tu WhatsApp)", makeInput(lb.btn2_url, "https://... (o vacío para WhatsApp)", 600, function(v) { lb.btn2_url = v; })));
+    g2.appendChild(wrapField("Botón 2 · Texto (opcional)", makeInput(lb.btn2_texto, "Ej: Pedir por WhatsApp", 40, function(v) { lb.btn2_texto = v; })));
+    g2.appendChild(wrapField("Botón 2 · Enlace (vacío = abre WhatsApp)", makeInput(lb.btn2_url, "https://... (o vacío)", 600, function(v) { lb.btn2_url = v; })));
     box.appendChild(g2);
 
     cont.appendChild(box);
   });
 }
 
-// --- ESCRITOS ---
 function agregarEscrito() {
   if (STATE.escritos.length >= 12) { alert("Máximo 12 escritos."); return; }
   STATE.escritos.push({ titulo: "", texto: "" });
@@ -703,7 +867,6 @@ function renderEscritosEditor() {
   });
 }
 
-// --- BITÁCORA ---
 function agregarBitacora() {
   if (STATE.bitacora.length >= 12) { alert("Máximo 12 hitos."); return; }
   STATE.bitacora.push({ titulo: "", imagen_url: "", descripcion: "" });
@@ -712,7 +875,7 @@ function agregarBitacora() {
 function renderBitacoraEditor() {
   var cont = document.getElementById("bitacoraLista");
   cont.innerHTML = "";
-  if (!STATE.bitacora.length) { cont.appendChild(crearEl("p", "hint", "Todavía no agregaste lugares o hitos a la bitácora.")); return; }
+  if (!STATE.bitacora.length) { cont.appendChild(crearEl("p", "hint", "Todavía no agregaste lugares o hitos.")); return; }
   STATE.bitacora.forEach(function(bt, idx) {
     var box = crearEl("div", "item-box");
     var head = crearEl("div", "item-head");
@@ -722,7 +885,7 @@ function renderBitacoraEditor() {
     head.appendChild(del); box.appendChild(head);
 
     var g = crearEl("div", "grid2");
-    g.appendChild(wrapField("Título del lugar o documento", makeInput(bt.titulo, "Ej: La vieja estación / Cuaderno original", 100, function(v) { bt.titulo = v; })));
+    g.appendChild(wrapField("Título del lugar o documento", makeInput(bt.titulo, "Ej: La vieja estación", 100, function(v) { bt.titulo = v; })));
     var fUrl = wrapField("Imagen (opcional)", makeInput(bt.imagen_url, "https://...", 600, function(v) { bt.imagen_url = v; }));
     var fInp = document.createElement("input"); fInp.type = "file"; fInp.accept = "image/*"; fInp.style.display = "none";
     var upBtn = crearEl("button", "btn btn-sm", "📷 Subir imagen"); upBtn.type = "button"; upBtn.style.marginTop = "6px";
@@ -735,20 +898,16 @@ function renderBitacoraEditor() {
     fUrl.appendChild(fInp); fUrl.appendChild(upBtn);
     g.appendChild(fUrl);
     box.appendChild(g);
-    box.appendChild(wrapField("Relato / Historia detrás de esta imagen", makeTextarea(bt.descripcion, "Contá qué lugar es o qué significa en tu obra…", 800, function(v) { bt.descripcion = v; })));
+    box.appendChild(wrapField("Relato / Historia", makeTextarea(bt.descripcion, "Contá qué significa en tu obra…", 800, function(v) { bt.descripcion = v; })));
     cont.appendChild(box);
   });
 }
 
-// --- GALERÍA ---
 function subirFotoGaleria(ev) {
   var f = ev.target.files && ev.target.files[0];
   if (!f) return;
   if (STATE.galeria.length >= 12) { alert("Máximo 12 fotos en galería."); return; }
-  subirArchivoADrive(f, 900, "gal", function(url) {
-    STATE.galeria.push(url);
-    renderGaleriaEditor();
-  });
+  subirArchivoADrive(f, 900, "gal", function(url) { STATE.galeria.push(url); renderGaleriaEditor(); });
 }
 function renderGaleriaEditor() {
   var grid = document.getElementById("galeriaGrid");
@@ -763,7 +922,6 @@ function renderGaleriaEditor() {
   });
 }
 
-// --- PRENSA ---
 function agregarPrensa() {
   if (STATE.prensa.length >= 12) { alert("Máximo 12 notas."); return; }
   STATE.prensa.push({ medio: "", titulo: "", url: "" });
@@ -781,15 +939,14 @@ function renderPrensaEditor() {
     del.addEventListener("click", function() { STATE.prensa.splice(idx, 1); renderPrensaEditor(); });
     head.appendChild(del); box.appendChild(head);
     var g = crearEl("div", "grid2");
-    g.appendChild(wrapField("Medio / Revista / Blog", makeInput(pr.medio, "Ej: Radio Nacional / La Gaceta", 60, function(v) { pr.medio = v; })));
+    g.appendChild(wrapField("Medio / Revista / Blog", makeInput(pr.medio, "Ej: Radio Nacional", 60, function(v) { pr.medio = v; })));
     g.appendChild(wrapField("Enlace a la nota", makeInput(pr.url, "https://...", 600, function(v) { pr.url = v; })));
     box.appendChild(g);
-    box.appendChild(wrapField("Título de la nota o entrevista", makeInput(pr.titulo, "Ej: Entrevista sobre mi nueva novela", 140, function(v) { pr.titulo = v; })));
+    box.appendChild(wrapField("Título de la nota", makeInput(pr.titulo, "Ej: Entrevista sobre mi nueva novela", 140, function(v) { pr.titulo = v; })));
     cont.appendChild(box);
   });
 }
 
-// --- GUARDAR TODO ---
 function guardarTodo() {
   var msg = document.getElementById("saveMsg");
   var btn = document.getElementById("btnGuardar");
@@ -829,7 +986,7 @@ function guardarTodo() {
   apiPanel("guardarDatosAutor", [AUTH_SLUG, AUTH_CLAVE, payload], function(updated) {
     btn.disabled = false;
     msg.className = "msg ok";
-    msg.textContent = "✓ ¡Cambios publicados! Podés verlos haciendo clic arriba en «Ver mi página ↗».";
+    msg.textContent = "✓ ¡Cambios publicados! Tocá «Ver mi página ↗» para verlos en vivo.";
     cargarDatosEnFormulario(updated);
   }, function(err) {
     btn.disabled = false;
@@ -842,7 +999,7 @@ function cambiarClave() {
   var p1 = document.getElementById("newPass1").value.trim();
   var p2 = document.getElementById("newPass2").value.trim();
   var msg = document.getElementById("passMsg");
-  if (p1.length < 6) { msg.className = "msg err"; msg.textContent = "La clave debe tener al menos 6 caracteres."; return; }
+  if (p1.length < 6) { msg.className = "msg err"; msg.textContent = "Mínimo 6 caracteres."; return; }
   if (p1 !== p2) { msg.className = "msg err"; msg.textContent = "Las claves no coinciden."; return; }
   document.getElementById("btnPass").disabled = true;
   msg.className = "msg"; msg.textContent = "Actualizando clave…";

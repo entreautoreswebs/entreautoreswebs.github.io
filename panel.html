@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de Autor — EntreAutores</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF8F4; --card: #FFFFFF; --soft: #F3EFE7; --ink: #181715; --muted: #646058;
+  --line: rgba(24,23,21,0.12); --accent: #2C3E50; --terra: #8C4A32; --green: #15803D; --red: #B91C1C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px 16px 70px 16px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+}
+.brand { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; }
+.eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: var(--terra); display: block; margin-bottom: 4px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin-bottom: 18px; }
+.card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; margin-bottom: 14px; }
+.card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 10px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+label { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+input[type="text"], input[type="password"], input[type="url"], input[type="email"], textarea, select {
+  width: 100%; background: #FAF9F6; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 7px; padding: 9px 11px; font-size: 13px; font-family: inherit; outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--terra); background: #fff; }
+textarea { resize: vertical; min-height: 82px; line-height: 1.48; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  padding: 10px 15px; border-radius: 7px; border: 1px solid rgba(24,23,21,0.22); background: var(--card); color: var(--ink);
+  cursor: pointer; text-decoration: none; transition: .18s;
+}
+.btn:hover { border-color: var(--ink); background: var(--soft); }
+.btn-prim { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-prim:hover { background: var(--terra); border-color: var(--terra); color: #fff; }
+.btn-save { background: var(--green); border-color: var(--green); color: #fff; }
+.btn-save:hover { background: #166534; }
+.btn-danger { background: #FEF2F2; border-color: #FECACA; color: var(--red); }
+.btn-sm { padding: 7px 11px; font-size: 10px; }
+button:disabled { opacity: .55; cursor: wait; }
+
+.login-box { max-width: 440px; margin: 56px auto; }
+.pass-wrap { position: relative; }
+.pass-eye {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: none; cursor: pointer; font-size: 13px; color: var(--muted);
+}
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab-btn {
+  font-family: 'Space Mono', monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
+}
+.tab-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.temas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tema-opt {
+  border: 2px solid var(--line); border-radius: 9px; padding: 10px; cursor: pointer;
+  display: flex; align-items: center; gap: 9px; background: var(--card); font-size: 12px; font-weight: 600;
+}
+.tema-opt.selected { border-color: var(--terra); background: var(--soft); }
+.swatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+
+.img-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.thumb-preview {
+  width: 68px; height: 68px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--soft); overflow: hidden; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--muted); flex-shrink: 0;
+}
+.thumb-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.item-box {
+  border: 1px solid var(--line); border-radius: 10px; padding: 15px; margin-bottom: 12px; background: #FDFCFA;
+}
+.item-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+.gal-card { position: relative; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); }
+.gal-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gal-del {
+  position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.72); color: #fff;
+  border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 12px;
+}
+
+.msg { font-family: 'Space Mono', monospace; font-size: 11.5px; margin-top: 8px; min-height: 18px; }
+.msg.err { color: var(--red); }
+.msg.ok { color: var(--green); }
+.hint { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.save-bar-bottom {
+  position: sticky; bottom: 12px; z-index: 30; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">Panel Privado de Autor</span>
+      <div class="brand" id="brandTop">EntreAutores</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a href="index.html" class="btn btn-sm">← Directorio</a>
+      <a id="btnVerPagina" href="#" target="_blank" class="btn btn-sm" style="display:none;">Ver mi página ↗</a>
+      <button id="btnCopiarLink" class="btn btn-sm" style="display:none;" onclick="copiarMiLink()">📋 Copiar enlace</button>
+      <button id="btnSalir" class="btn btn-sm" style="display:none;" onclick="cerrarSesion()">Salir</button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginSec" class="card login-box">
+    <h2>Ingresar a mi panel</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Escribí el identificador de tu página y tu clave de acceso privada.</p>
+    <div class="field">
+      <label for="inSlug">Identificador (ej: juan-perez)</label>
+      <input type="text" id="inSlug" placeholder="lucia-mendez" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')">
+    </div>
+    <div class="field">
+      <label for="inClave">Clave de acceso</label>
+      <div class="pass-wrap">
+        <input type="password" id="inClave" placeholder="AU-XXXX-XXXX" onkeydown="if(event.key==='Enter')entrar()">
+        <button type="button" class="pass-eye" onclick="toggleOjo('inClave')">👁</button>
+      </div>
+    </div>
+    <button class="btn btn-prim" style="width:100%;margin-top:8px;" id="btnEntrar" onclick="entrar()">Entrar a editar mi página</button>
+    <div class="msg err" id="loginMsg"></div>
+  </section>
+
+  <!-- EDITOR -->
+  <main id="editorMain" style="display:none;">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="abrirTab('tabPerfil', this)">1. Perfil &amp; Tema</button>
+      <button class="tab-btn" onclick="abrirTab('tabRedes', this)">2. Contacto &amp; Redes</button>
+      <button class="tab-btn" onclick="abrirTab('tabLibros', this)">3. Libros</button>
+      <button class="tab-btn" onclick="abrirTab('tabObra', this)">4. Escritos, Bitácora &amp; Fotos</button>
+      <button class="tab-btn" onclick="abrirTab('tabMedios', this)">5. Medios &amp; Clave</button>
+    </div>
+
+    <!-- TAB 1: PERFIL Y TEMA -->
+    <section id="tabPerfil" class="tab-pane active">
+      <div class="card">
+        <h2>Paleta visual de tu página</h2>
+        <div class="temas-grid" id="temasGrid"></div>
+
+        <h2 style="margin-top:14px;">Datos principales</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="edNombre">Nombre artístico / público</label>
+            <input type="text" id="edNombre" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="edSub">Subtítulo (Género, ciudad o frase breve)</label>
+            <input type="text" id="edSub" maxlength="120" placeholder="Ej: Novela negra y suspenso · Tucumán">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Foto o retrato del autor</label>
+          <div class="img-row">
+            <div class="thumb-preview" id="prevFoto">Sin foto</div>
+            <div style="flex:1;min-width:220px;">
+              <input type="file" id="fileFoto" accept="image/*" style="display:none;" onchange="subirFotoCampo(event, 'edFotoUrl', 'prevFoto', 'perfil', 800)">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('fileFoto').click()">📷 Subir desde PC / Celu</button>
+                <button type="button" class="btn btn-sm" onclick="limpiarFotoCampo('edFotoUrl', 'prevFoto')">Quitar</button>
+              </div>
+              <input type="url" id="edFotoUrl" placeholder="O pegá enlace directo (https://...)" oninput="actualizarThumb('edFotoUrl','prevFoto')">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edBioCorta">Presentación corta (aparece arriba al lado de tu foto · máx. 500 caracteres)</label>
+          <textarea id="edBioCorta" maxlength="500" style="min-height:70px;"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="edBioCompleta">Biografía extendida / Trayectoria (aparece al pie · máx. 4500 caracteres)</label>
+          <textarea id="edBioCompleta" maxlength="4500" style="min-height:130px;"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONTACTO Y REDES -->
+    <section id="tabRedes" class="tab-pane">
+      <div class="card">
+        <h2>Contacto directo</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="edWa">WhatsApp de contacto / ventas</label>
+            <input type="text" id="edWa" maxlength="30" placeholder="5493816545858">
+            <div class="hint">Código de país + área + número, todo junto sin + ni espacios (ej. 5493816545858).</div>
+          </div>
+          <div class="field">
+            <label for="edEmail">Email público de contacto</label>
+            <input type="email" id="edEmail" maxlength="90" placeholder="autor@ejemplo.com">
+          </div>
+        </div>
+
+        <h2 style="margin-top:16px;">Tus redes sociales</h2>
+        <p class="hint" style="margin-bottom:12px;">Pegá el enlace completo (empezando con https://) solo en las redes que quieras mostrar.</p>
+        <div class="grid2">
+          <div class="field"><label for="redIg">Instagram</label><input type="url" id="redIg" placeholder="https://instagram.com/tuusuario"></div>
+          <div class="field"><label for="redTh">Threads</label><input type="url" id="redTh" placeholder="https://threads.net/@tuusuario"></div>
+          <div class="field"><label for="redTk">TikTok</label><input type="url" id="redTk" placeholder="https://tiktok.com/@tuusuario"></div>
+          <div class="field"><label for="redX">X (antes Twitter)</label><input type="url" id="redX" placeholder="https://x.com/tuusuario"></div>
+          <div class="field"><label for="redFb">Facebook</label><input type="url" id="redFb" placeholder="https://facebook.com/tupagina"></div>
+          <div class="field"><label for="redYt">YouTube</label><input type="url" id="redYt" placeholder="https://youtube.com/@tucanal"></div>
+          <div class="field"><label for="redGr">Goodreads</label><input type="url" id="redGr" placeholder="https://goodreads.com/..."></div>
+          <div class="field"><label for="redWeb">Otro sitio / Link</label><input type="url" id="redWeb" placeholder="https://..."></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIBROS -->
+    <section id="tabLibros" class="tab-pane">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">Tus Libros (máximo 8)</h2>
+            <div class="hint">Tip: Si ponés «Preventa» o «Próximo lanzamiento» en Estado, ese libro se destaca grande arriba de tu página.</div>
+          </div>
+          <button type="button" class="btn btn-prim btn-sm" onclick="agregarLibro()">+ Agregar libro</button>
+        </div>
+        <div id="librosLista"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ESCRITOS, BITÁCORA Y GALERÍA -->
+    <section id="tabObra" class="tab-pane">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 style="margin:0;">Poemas &amp; Fragmentos (máximo 12)</h2>
+          <button type="button" class="btn btn-prim btn-sm" onclick="agregarEscrito()">+ Agregar escrito</button>
+        </div>
+        <div id="escritosLista"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">Bitácora Visual: Lugares &amp; Documentos (máximo 12)</h2>
+            <div class="hint">Línea de tiempo horizontal con fotos e historia detrás de tus obras o escenarios.</div>
+          </div>
+          <button type="button" class="btn btn-prim btn-sm" onclick="agregarBitacora()">+ Agregar hito</button>
+        </div>
+        <div id="bitacoraLista"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;">Galería de Fotos (máximo 12)</h2>
+            <div class="hint">Presentaciones de libros, ferias, lecturas o fotos de taller.</div>
+          </div>
+          <div>
+            <input type="file" id="fileGaleria" accept="image/*" style="display:none;" onchange="subirFotoGaleria(event)">
+            <button type="button" class="btn btn-prim btn-sm" onclick="document.getElementById('fileGaleria').click()">📷 Subir foto a galería</button>
+          </div>
+        </div>
+        <div id="galeriaGrid" class="gal-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MEDIOS Y SEGURIDAD -->
+    <section id="tabMedios" class="tab-pane">
+      <div class="card">
+        <h2>Radio, Podcast &amp; Video</h2>
+        <div class="grid2">
+          <div class="field"><label for="edRadioTxt">Título del bloque Radio / Podcast</label><input type="text" id="edRadioTxt" maxlength="100" placeholder="Ej: Mi columna cultural semanal"></div>
+          <div class="field"><label for="edRadioUrl">Enlace a Spotify / Audio / Radio</label><input type="url" id="edRadioUrl" placeholder="https://open.spotify.com/..."></div>
+        </div>
+        <div class="field">
+          <label for="edVideoUrl">Video de YouTube (Entrevista o Booktrailer)</label>
+          <input type="url" id="edVideoUrl" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 style="margin:0;">Prensa, Notas &amp; Reseñas (máximo 12)</h2>
+          <button type="button" class="btn btn-prim btn-sm" onclick="agregarPrensa()">+ Agregar nota</button>
+        </div>
+        <div id="prensaLista"></div>
+      </div>
+
+      <div class="card">
+        <h2>Cambiar mi clave privada</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="newPass1">Nueva clave (mínimo 6 caracteres)</label>
+            <input type="password" id="newPass1" placeholder="Nueva contraseña">
+          </div>
+          <div class="field">
+            <label for="newPass2">Repetir nueva clave</label>
+            <input type="password" id="newPass2" placeholder="Repetir contraseña">
+          </div>
+        </div>
+        <button type="button" class="btn" id="btnPass" onclick="cambiarClave()">🔒 Actualizar clave de acceso</button>
+        <div class="msg" id="passMsg"></div>
+      </div>
+    </section>
+
+    <!-- BARRA FLOTANTE DE GUARDADO -->
+    <div class="save-bar-bottom">
+      <div class="msg" id="saveMsg" style="margin:0;">Editá tranquilo y tocá Guardar para publicar los cambios.</div>
+      <button type="button" class="btn btn-save" id="btnGuardar" onclick="guardarTodo()">💾 Guardar y Publicar Cambios</button>
+    </div>
+  </main>
+</div>
+
+<script>
+// ============================================================================
+// CONFIGURACIÓN (Pegá exactamente la misma URL /exec que en los otros archivos)
+// ============================================================================
+var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbwncV4BzPoiWwxKERympSEKHzDkDOojQhWrO6dvH9J3QmpwZnc9v6Q-V_qtyVWJTWMf/exec";
+var NOMBRE_PORTAL = "EntreAutores";
+var USAR_URL_LIMPIA = false;
+
+var TEMAS_LISTA = [
+  { id: "marfil",  nombre: "Marfil Clásico",  bg: "#F7F4EE", ac: "#8C4A32" },
+  { id: "grafito", nombre: "Grafito Nocturno", bg: "#121316", ac: "#C85A38" },
+  { id: "blanco",  nombre: "Blanco Puro",      bg: "#FFFFFF", ac: "#18181B" },
+  { id: "pizarra", nombre: "Azul Pizarra",     bg: "#101722", ac: "#C9A25F" },
+  { id: "musgo",   nombre: "Verde Musgo",      bg: "#141D18", ac: "#84A98C" }
+];
+
+var AUTH_SLUG = "";
+var AUTH_CLAVE = "";
+var STATE = {
+  tema: "marfil",
+  libros: [],
+  escritos: [],
+  bitacora: [],
+  galeria: [],
+  prensa: []
+};
+
+function apiPanel(fn, args, ok, fail) {
+  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
+    if (fn === "loginYLeerAutor" && args[0] === "lucia-mendez" && args[1] === "DEMO-2026") {
+      ok({
+        slug: "lucia-mendez", nombre: "Lucía Méndez", subtitulo: "Novela negra y suspenso · Córdoba",
+        tema: "marfil", bioCorta: "Narradora cordobesa. Explora los bordes de la memoria.", bioCompleta: "Trayectoria de muestra.",
+        fotoUrl: "", whatsapp: "5493510000000", emailPublico: "",
+        redes: { instagram: "https://instagram.com/", threads: "https://threads.net/", x: "https://x.com/" },
+        libros: [{ titulo: "La casa del dique", estado_badge: "Disponible", precio: "$14.000 ARS", portada_url: "", sinopsis_corta: "Un verano seco deja al descubierto los cimientos...", sinopsis_larga: "", btn1_texto: "Comprar en Amazon", btn1_url: "https://www.amazon.com/", btn2_texto: "Pedir por WhatsApp", btn2_url: "" }],
+        escritos: [{ titulo: "Capítulo 1", texto: "El agua bajó tres metros antes de febrero." }],
+        bitacora: [], galeria: [], prensa: [], radioTexto: "", radioUrl: "", videoUrl: ""
+      });
+      return;
+    }
+    fail(new Error("Falta conectar URL_BACKEND_EXEC para guardar cambios reales."));
+    return;
+  }
+
+  fetch(URL_BACKEND_EXEC, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ fn: fn, args: args || [] })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res && res.exito) ok(res.data);
+    else fail(new Error((res && res.error) || "Error de servidor."));
+  })
+  .catch(fail);
+}
+
+function toggleOjo(id) {
+  var el = document.getElementById(id);
+  el.type = el.type === "password" ? "text" : "password";
+}
+
+function abrirTab(tabId, btn) {
+  document.querySelectorAll(".tab-pane").forEach(function(p) { p.classList.remove("active"); });
+  document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+}
+
+function urlSegura(url) {
+  var u = String(url || "").trim();
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+
+function crearEl(tag, cls, txt) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined && txt !== null) e.textContent = txt;
+  return e;
+}
+
+function miUrlPublica() {
+  var base = window.location.href.replace(/\/[^\/]*$/, "");
+  return USAR_URL_LIMPIA ? (base + "/" + AUTH_SLUG) : (base + "/autor.html?a=" + encodeURIComponent(AUTH_SLUG));
+}
+
+function copiarMiLink() {
+  navigator.clipboard.writeText(miUrlPublica()).then(function() {
+    var m = document.getElementById("saveMsg");
+    m.className = "msg ok";
+    m.textContent = "✓ Enlace copiado: " + miUrlPublica();
+  });
+}
+
+function entrar() {
+  var slug = document.getElementById("inSlug").value.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  var clave = document.getElementById("inClave").value.trim();
+  var msg = document.getElementById("loginMsg");
+  if (!slug || !clave) { msg.textContent = "Completá tu identificador y clave."; return; }
+  msg.textContent = "Verificando acceso…";
+  document.getElementById("btnEntrar").disabled = true;
+
+  apiPanel("loginYLeerAutor", [slug, clave], function(data) {
+    AUTH_SLUG = slug;
+    AUTH_CLAVE = clave;
+    sessionStorage.setItem("ea_auth_slug", slug);
+    sessionStorage.setItem("ea_auth_clave", clave);
+    cargarDatosEnFormulario(data);
+    document.getElementById("loginSec").style.display = "none";
+    document.getElementById("editorMain").style.display = "block";
+    document.getElementById("btnVerPagina").href = miUrlPublica();
+    document.getElementById("btnVerPagina").style.display = "inline-flex";
+    document.getElementById("btnCopiarLink").style.display = "inline-flex";
+    document.getElementById("btnSalir").style.display = "inline-flex";
+  }, function(err) {
+    document.getElementById("btnEntrar").disabled = false;
+    msg.textContent = err.message;
+  });
+}
+
+function cerrarSesion() {
+  sessionStorage.removeItem("ea_auth_slug");
+  sessionStorage.removeItem("ea_auth_clave");
+  location.reload();
+}
+
+function renderTemas() {
+  var grid = document.getElementById("temasGrid");
+  grid.innerHTML = "";
+  TEMAS_LISTA.forEach(function(t) {
+    var btn = crearEl("div", "tema-opt" + (STATE.tema === t.id ? " selected" : ""));
+    var sw = crearEl("div", "swatch");
+    sw.style.background = "linear-gradient(135deg, " + t.bg + " 55%, " + t.ac + " 55%)";
+    btn.appendChild(sw);
+    btn.appendChild(crearEl("span", "", t.nombre));
+    btn.addEventListener("click", function() { STATE.tema = t.id; renderTemas(); });
+    grid.appendChild(btn);
+  });
+}
+
+function actualizarThumb(inputId, prevId) {
+  var prev = document.getElementById(prevId);
+  var url = urlSegura(document.getElementById(inputId).value);
+  prev.innerHTML = "";
+  if (url) {
+    var img = crearEl("img"); img.src = url; prev.appendChild(img);
+  } else {
+    prev.textContent = "Sin foto";
+  }
+}
+
+function limpiarFotoCampo(inputId, prevId) {
+  document.getElementById(inputId).value = "";
+  actualizarThumb(inputId, prevId);
+}
+
+// Compresor ligero de imagen (no cuelga PCs ni celulares; baja siempre a < 300 KB antes de mandar a Drive)
+function comprimirImagen(file, maxDim) {
+  return new Promise(function(resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+
+        var dataUrl = c.toDataURL("image/jpeg", 0.82);
+        var b64 = dataUrl.split(",")[1];
+        if (b64.length > 420000) {
+          dataUrl = c.toDataURL("image/jpeg", 0.65);
+          b64 = dataUrl.split(",")[1];
+        }
+        resolve(b64);
+      };
+      img.onerror = function() { reject(new Error("Archivo de imagen inválido.")); };
+      img.src = ev.target.result;
+    };
+    reader.onerror = function() { reject(new Error("No se pudo leer el archivo.")); };
+    reader.readAsDataURL(file);
+  });
+}
+
+function subirArchivoADrive(file, maxDim, prefijo, okCb) {
+  var status = document.getElementById("saveMsg");
+  status.className = "msg";
+  status.textContent = "Comprimiendo y subiendo imagen…";
+  comprimirImagen(file, maxDim).then(function(b64) {
+    apiPanel("subirImagenAutor", [AUTH_SLUG, AUTH_CLAVE, b64, "image/jpeg", prefijo], function(driveUrl) {
+      status.className = "msg ok";
+      status.textContent = "✓ Imagen subida. Recordá tocar «Guardar y Publicar Cambios».";
+      okCb(driveUrl);
+    }, function(err) {
+      status.className = "msg err";
+      status.textContent = err.message;
+    });
+  }).catch(function(err) {
+    status.className = "msg err";
+    status.textContent = err.message;
+  });
+}
+
+function subirFotoCampo(ev, inputId, prevId, prefijo, maxDim) {
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  subirArchivoADrive(f, maxDim, prefijo, function(url) {
+    document.getElementById(inputId).value = url;
+    actualizarThumb(inputId, prevId);
+  });
+}
+
+function cargarDatosEnFormulario(d) {
+  STATE.tema = d.tema || "marfil";
+  renderTemas();
+
+  document.getElementById("edNombre").value = d.nombre || "";
+  document.getElementById("edSub").value = d.subtitulo || "";
+  document.getElementById("edFotoUrl").value = d.fotoUrl || "";
+  actualizarThumb("edFotoUrl", "prevFoto");
+  document.getElementById("edBioCorta").value = d.bioCorta || "";
+  document.getElementById("edBioCompleta").value = d.bioCompleta || "";
+  document.getElementById("edWa").value = d.whatsapp || "";
+  document.getElementById("edEmail").value = d.emailPublico || "";
+
+  var r = d.redes || {};
+  document.getElementById("redIg").value = r.instagram || "";
+  document.getElementById("redTh").value = r.threads || "";
+  document.getElementById("redTk").value = r.tiktok || "";
+  document.getElementById("redX").value  = r.x || "";
+  document.getElementById("redFb").value = r.facebook || "";
+  document.getElementById("redYt").value = r.youtube || "";
+  document.getElementById("redGr").value = r.goodreads || "";
+  document.getElementById("redWeb").value = r.web || "";
+
+  document.getElementById("edRadioTxt").value = d.radioTexto || "";
+  document.getElementById("edRadioUrl").value = d.radioUrl || "";
+  document.getElementById("edVideoUrl").value = d.videoUrl || "";
+
+  STATE.libros = Array.isArray(d.libros) ? JSON.parse(JSON.stringify(d.libros)) : [];
+  STATE.escritos = Array.isArray(d.escritos) ? JSON.parse(JSON.stringify(d.escritos)) : [];
+  STATE.bitacora = Array.isArray(d.bitacora) ? JSON.parse(JSON.stringify(d.bitacora)) : [];
+  STATE.galeria = Array.isArray(d.galeria) ? JSON.parse(JSON.stringify(d.galeria)) : [];
+  STATE.prensa = Array.isArray(d.prensa) ? JSON.parse(JSON.stringify(d.prensa)) : [];
+
+  renderLibrosEditor();
+  renderEscritosEditor();
+  renderBitacoraEditor();
+  renderGaleriaEditor();
+  renderPrensaEditor();
+}
+
+// ============================================================================
+// RENDERIZADO DE LISTAS DINÁMICAS (SIN innerHTML SOBRE DATOS)
+// ============================================================================
+function makeInput(val, ph, maxL, onInput) {
+  var inp = document.createElement("input");
+  inp.type = "text"; inp.value = val || ""; inp.placeholder = ph || "";
+  if (maxL) inp.maxLength = maxL;
+  inp.addEventListener("input", function() { onInput(inp.value); });
+  return inp;
+}
+
+function makeTextarea(val, ph, maxL, onInput) {
+  var ta = document.createElement("textarea");
+  ta.value = val || ""; ta.placeholder = ph || "";
+  if (maxL) ta.maxLength = maxL;
+  ta.addEventListener("input", function() { onInput(ta.value); });
+  return ta;
+}
+
+function wrapField(lblTxt, ctrlEl) {
+  var f = crearEl("div", "field");
+  f.appendChild(crearEl("label", "", lblTxt));
+  f.appendChild(ctrlEl);
+  return f;
+}
+
+// --- LIBROS ---
+function agregarLibro() {
+  if (STATE.libros.length >= 8) { alert("Máximo 8 libros."); return; }
+  STATE.libros.push({ titulo: "", estado_badge: "Disponible", precio: "", portada_url: "", sinopsis_corta: "", sinopsis_larga: "", btn1_texto: "Conseguir ejemplar", btn1_url: "", btn2_texto: "Pedir por WhatsApp", btn2_url: "" });
+  renderLibrosEditor();
+}
+
+function renderLibrosEditor() {
+  var cont = document.getElementById("librosLista");
+  cont.innerHTML = "";
+  if (!STATE.libros.length) { cont.appendChild(crearEl("p", "hint", "Todavía no agregaste libros.")); return; }
+
+  STATE.libros.forEach(function(lb, idx) {
+    var box = crearEl("div", "item-box");
+    var head = crearEl("div", "item-head");
+    head.appendChild(crearEl("strong", "", "Libro #" + (idx + 1)));
+    var del = crearEl("button", "btn btn-sm btn-danger", "Quitar");
+    del.type = "button";
+    del.addEventListener("click", function() { STATE.libros.splice(idx, 1); renderLibrosEditor(); });
+    head.appendChild(del);
+    box.appendChild(head);
+
+    var g1 = crearEl("div", "grid2");
+    g1.appendChild(wrapField("Título del libro", makeInput(lb.titulo, "Ej: La casa del dique", 120, function(v) { lb.titulo = v; })));
+    g1.appendChild(wrapField("Etiqueta de estado (ej: Disponible, Preventa, Novedad)", makeInput(lb.estado_badge, "Disponible", 40, function(v) { lb.estado_badge = v; })));
+    g1.appendChild(wrapField("Precio visible (opcional)", makeInput(lb.precio, "Ej: $14.000 ARS / USD 4.99", 50, function(v) { lb.precio = v; })));
+
+    // Portada con subida a Drive
+    var portField = crearEl("div", "field");
+    portField.appendChild(crearEl("label", "", "Portada del libro"));
+    var imgRow = crearEl("div", "img-row");
+    var prev = crearEl("div", "thumb-preview");
+    if (urlSegura(lb.portada_url)) { var im = crearEl("img"); im.src = urlSegura(lb.portada_url); prev.appendChild(im); }
+    else { prev.textContent = "Sin tapa"; }
+
+    var colPort = crearEl("div"); colPort.style.cssText = "flex:1;min-width:170px;";
+    var fInp = document.createElement("input"); fInp.type = "file"; fInp.accept = "image/*"; fInp.style.display = "none";
+    var upBtn = crearEl("button", "btn btn-sm", "📷 Subir portada"); upBtn.type = "button"; upBtn.style.marginBottom = "6px";
+    upBtn.addEventListener("click", function() { fInp.click(); });
+    var urlInp = makeInput(lb.portada_url, "O pegá URL (https://...)", 600, function(v) { lb.portada_url = v; });
+    fInp.addEventListener("change", function(ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      subirArchivoADrive(f, 750, "libro", function(url) {
+        lb.portada_url = url; urlInp.value = url;
+        prev.innerHTML = ""; var im2 = crearEl("img"); im2.src = url; prev.appendChild(im2);
+      });
+    });
+    colPort.appendChild(fInp); colPort.appendChild(upBtn); colPort.appendChild(urlInp);
+    imgRow.appendChild(prev); imgRow.appendChild(colPort);
+    portField.appendChild(imgRow);
+    g1.appendChild(portField);
+    box.appendChild(g1);
+
+    box.appendChild(wrapField("Sinopsis corta (en la tarjeta del catálogo)", makeTextarea(lb.sinopsis_corta, "2 o 3 líneas de gancho…", 350, function(v) { lb.sinopsis_corta = v; })));
+    box.appendChild(wrapField("Sinopsis extendida (al abrir el libro)", makeTextarea(lb.sinopsis_larga, "Texto completo de contratapa…", 2000, function(v) { lb.sinopsis_larga = v; })));
+
+    var g2 = crearEl("div", "grid2");
+    g2.appendChild(wrapField("Botón 1 · Texto", makeInput(lb.btn1_texto, "Ej: Comprar en Amazon", 40, function(v) { lb.btn1_texto = v; })));
+    g2.appendChild(wrapField("Botón 1 · Enlace (https://...)", makeInput(lb.btn1_url, "https://amazon.com/...", 600, function(v) { lb.btn1_url = v; })));
+    g2.appendChild(wrapField("Botón 2 · Texto (opcional)", makeInput(lb.btn2_texto, "Ej: Pedir ejemplar por WhatsApp", 40, function(v) { lb.btn2_texto = v; })));
+    g2.appendChild(wrapField("Botón 2 · Enlace (si lo dejás vacío abre tu WhatsApp)", makeInput(lb.btn2_url, "https://... (o vacío para WhatsApp)", 600, function(v) { lb.btn2_url = v; })));
+    box.appendChild(g2);
+
+    cont.appendChild(box);
+  });
+}
+
+// --- ESCRITOS ---
+function agregarEscrito() {
+  if (STATE.escritos.length >= 12) { alert("Máximo 12 escritos."); return; }
+  STATE.escritos.push({ titulo: "", texto: "" });
+  renderEscritosEditor();
+}
+function renderEscritosEditor() {
+  var cont = document.getElementById("escritosLista");
+  cont.innerHTML = "";
+  if (!STATE.escritos.length) { cont.appendChild(crearEl("p", "hint", "Todavía no cargaste poemas ni fragmentos.")); return; }
+  STATE.escritos.forEach(function(es, idx) {
+    var box = crearEl("div", "item-box");
+    var head = crearEl("div", "item-head");
+    head.appendChild(crearEl("strong", "", "Escrito #" + (idx + 1)));
+    var del = crearEl("button", "btn btn-sm btn-danger", "Quitar"); del.type = "button";
+    del.addEventListener("click", function() { STATE.escritos.splice(idx, 1); renderEscritosEditor(); });
+    head.appendChild(del); box.appendChild(head);
+    box.appendChild(wrapField("Título del poema o capítulo", makeInput(es.titulo, "Ej: Prólogo / Poema IV", 100, function(v) { es.titulo = v; })));
+    box.appendChild(wrapField("Texto completo", makeTextarea(es.texto, "Pegá el poema o fragmento acá…", 3500, function(v) { es.texto = v; })));
+    cont.appendChild(box);
+  });
+}
+
+// --- BITÁCORA ---
+function agregarBitacora() {
+  if (STATE.bitacora.length >= 12) { alert("Máximo 12 hitos."); return; }
+  STATE.bitacora.push({ titulo: "", imagen_url: "", descripcion: "" });
+  renderBitacoraEditor();
+}
+function renderBitacoraEditor() {
+  var cont = document.getElementById("bitacoraLista");
+  cont.innerHTML = "";
+  if (!STATE.bitacora.length) { cont.appendChild(crearEl("p", "hint", "Todavía no agregaste lugares o hitos a la bitácora.")); return; }
+  STATE.bitacora.forEach(function(bt, idx) {
+    var box = crearEl("div", "item-box");
+    var head = crearEl("div", "item-head");
+    head.appendChild(crearEl("strong", "", "Hito #" + (idx + 1)));
+    var del = crearEl("button", "btn btn-sm btn-danger", "Quitar"); del.type = "button";
+    del.addEventListener("click", function() { STATE.bitacora.splice(idx, 1); renderBitacoraEditor(); });
+    head.appendChild(del); box.appendChild(head);
+
+    var g = crearEl("div", "grid2");
+    g.appendChild(wrapField("Título del lugar o documento", makeInput(bt.titulo, "Ej: La vieja estación / Cuaderno original", 100, function(v) { bt.titulo = v; })));
+    var fUrl = wrapField("Imagen (opcional)", makeInput(bt.imagen_url, "https://...", 600, function(v) { bt.imagen_url = v; }));
+    var fInp = document.createElement("input"); fInp.type = "file"; fInp.accept = "image/*"; fInp.style.display = "none";
+    var upBtn = crearEl("button", "btn btn-sm", "📷 Subir imagen"); upBtn.type = "button"; upBtn.style.marginTop = "6px";
+    upBtn.addEventListener("click", function() { fInp.click(); });
+    fInp.addEventListener("change", function(ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      subirArchivoADrive(f, 800, "bitacora", function(url) { bt.imagen_url = url; fUrl.querySelector("input").value = url; });
+    });
+    fUrl.appendChild(fInp); fUrl.appendChild(upBtn);
+    g.appendChild(fUrl);
+    box.appendChild(g);
+    box.appendChild(wrapField("Relato / Historia detrás de esta imagen", makeTextarea(bt.descripcion, "Contá qué lugar es o qué significa en tu obra…", 800, function(v) { bt.descripcion = v; })));
+    cont.appendChild(box);
+  });
+}
+
+// --- GALERÍA ---
+function subirFotoGaleria(ev) {
+  var f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  if (STATE.galeria.length >= 12) { alert("Máximo 12 fotos en galería."); return; }
+  subirArchivoADrive(f, 900, "gal", function(url) {
+    STATE.galeria.push(url);
+    renderGaleriaEditor();
+  });
+}
+function renderGaleriaEditor() {
+  var grid = document.getElementById("galeriaGrid");
+  grid.innerHTML = "";
+  STATE.galeria.forEach(function(url, idx) {
+    var card = crearEl("div", "gal-card");
+    var im = crearEl("img"); im.src = urlSegura(url);
+    var del = crearEl("button", "gal-del", "✕"); del.type = "button";
+    del.addEventListener("click", function() { STATE.galeria.splice(idx, 1); renderGaleriaEditor(); });
+    card.appendChild(im); card.appendChild(del);
+    grid.appendChild(card);
+  });
+}
+
+// --- PRENSA ---
+function agregarPrensa() {
+  if (STATE.prensa.length >= 12) { alert("Máximo 12 notas."); return; }
+  STATE.prensa.push({ medio: "", titulo: "", url: "" });
+  renderPrensaEditor();
+}
+function renderPrensaEditor() {
+  var cont = document.getElementById("prensaLista");
+  cont.innerHTML = "";
+  if (!STATE.prensa.length) { cont.appendChild(crearEl("p", "hint", "Todavía no agregaste notas de prensa.")); return; }
+  STATE.prensa.forEach(function(pr, idx) {
+    var box = crearEl("div", "item-box");
+    var head = crearEl("div", "item-head");
+    head.appendChild(crearEl("strong", "", "Nota #" + (idx + 1)));
+    var del = crearEl("button", "btn btn-sm btn-danger", "Quitar"); del.type = "button";
+    del.addEventListener("click", function() { STATE.prensa.splice(idx, 1); renderPrensaEditor(); });
+    head.appendChild(del); box.appendChild(head);
+    var g = crearEl("div", "grid2");
+    g.appendChild(wrapField("Medio / Revista / Blog", makeInput(pr.medio, "Ej: Radio Nacional / La Gaceta", 60, function(v) { pr.medio = v; })));
+    g.appendChild(wrapField("Enlace a la nota", makeInput(pr.url, "https://...", 600, function(v) { pr.url = v; })));
+    box.appendChild(g);
+    box.appendChild(wrapField("Título de la nota o entrevista", makeInput(pr.titulo, "Ej: Entrevista sobre mi nueva novela", 140, function(v) { pr.titulo = v; })));
+    cont.appendChild(box);
+  });
+}
+
+// --- GUARDAR TODO ---
+function guardarTodo() {
+  var msg = document.getElementById("saveMsg");
+  var btn = document.getElementById("btnGuardar");
+  msg.className = "msg";
+  msg.textContent = "Guardando cambios…";
+  btn.disabled = true;
+
+  var payload = {
+    nombre: document.getElementById("edNombre").value.trim(),
+    subtitulo: document.getElementById("edSub").value.trim(),
+    tema: STATE.tema,
+    bioCorta: document.getElementById("edBioCorta").value.trim(),
+    bioCompleta: document.getElementById("edBioCompleta").value.trim(),
+    fotoUrl: document.getElementById("edFotoUrl").value.trim(),
+    whatsapp: document.getElementById("edWa").value.trim(),
+    emailPublico: document.getElementById("edEmail").value.trim(),
+    redes: {
+      instagram: document.getElementById("redIg").value.trim(),
+      threads:   document.getElementById("redTh").value.trim(),
+      tiktok:    document.getElementById("redTk").value.trim(),
+      x:         document.getElementById("redX").value.trim(),
+      facebook:  document.getElementById("redFb").value.trim(),
+      youtube:   document.getElementById("redYt").value.trim(),
+      goodreads: document.getElementById("redGr").value.trim(),
+      web:       document.getElementById("redWeb").value.trim()
+    },
+    libros: STATE.libros,
+    escritos: STATE.escritos,
+    bitacora: STATE.bitacora,
+    galeria: STATE.galeria,
+    prensa: STATE.prensa,
+    radioTexto: document.getElementById("edRadioTxt").value.trim(),
+    radioUrl: document.getElementById("edRadioUrl").value.trim(),
+    videoUrl: document.getElementById("edVideoUrl").value.trim()
+  };
+
+  apiPanel("guardarDatosAutor", [AUTH_SLUG, AUTH_CLAVE, payload], function(updated) {
+    btn.disabled = false;
+    msg.className = "msg ok";
+    msg.textContent = "✓ ¡Cambios publicados! Podés verlos haciendo clic arriba en «Ver mi página ↗».";
+    cargarDatosEnFormulario(updated);
+  }, function(err) {
+    btn.disabled = false;
+    msg.className = "msg err";
+    msg.textContent = err.message;
+  });
+}
+
+function cambiarClave() {
+  var p1 = document.getElementById("newPass1").value.trim();
+  var p2 = document.getElementById("newPass2").value.trim();
+  var msg = document.getElementById("passMsg");
+  if (p1.length < 6) { msg.className = "msg err"; msg.textContent = "La clave debe tener al menos 6 caracteres."; return; }
+  if (p1 !== p2) { msg.className = "msg err"; msg.textContent = "Las claves no coinciden."; return; }
+  document.getElementById("btnPass").disabled = true;
+  msg.className = "msg"; msg.textContent = "Actualizando clave…";
+
+  apiPanel("cambiarClaveAutor", [AUTH_SLUG, AUTH_CLAVE, p1], function() {
+    document.getElementById("btnPass").disabled = false;
+    AUTH_CLAVE = p1;
+    sessionStorage.setItem("ea_auth_clave", p1);
+    document.getElementById("newPass1").value = "";
+    document.getElementById("newPass2").value = "";
+    msg.className = "msg ok"; msg.textContent = "✓ Clave actualizada correctamente.";
+  }, function(err) {
+    document.getElementById("btnPass").disabled = false;
+    msg.className = "msg err"; msg.textContent = err.message;
+  });
+}
+
+(function() {
+  document.getElementById("brandTop").textContent = NOMBRE_PORTAL;
+  var s = sessionStorage.getItem("ea_auth_slug");
+  var c = sessionStorage.getItem("ea_auth_clave");
+  if (s && c) {
+    document.getElementById("inSlug").value = s;
+    document.getElementById("inClave").value = c;
+    entrar();
+  }
+})();
+</script>
+</body>
+</html>

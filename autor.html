@@ -4,64 +4,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página Oficial de Autor — EntreAutores</title>
-<meta name="description" content="Página oficial de autor: obras publicadas, fragmentos, biografía y enlaces directos.">
+<meta name="description" content="Página oficial de autor: obras publicadas, fragmentos literarios, biografía y enlaces directos.">
 <meta name="robots" content="index, follow">
+<meta property="og:title" content="Página Oficial de Autor — EntreAutores">
+<meta property="og:description" content="Biografía, catálogo de libros, fragmentos de lectura y contacto directo.">
+<meta property="og:type" content="profile">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181715'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23FAF8F4'%3EEA%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-:root, body[data-tema="marfil"] {
-  --bg: #F7F4EE; --bg-profundo: #ECE6DA; --surface: #FFFFFF;
-  --tinta: #181715; --media: #5C574F; --tenue: #8A8378;
-  --acento: #8C4A32; --acento-suave: rgba(140, 74, 50, 0.08); --acento-hover: #733A25;
-  --borde: rgba(24, 23, 21, 0.11); --borde-fuerte: rgba(24, 23, 21, 0.25);
-  --nav-bg: rgba(247, 244, 238, 0.93); --modal-bg: #FFFFFF; --btn-inv-txt: #FFFFFF;
+/* 1. MARFIL & GRANATE (Tipo Tinta Libre · Clara cálida) */
+:root, :root[data-tema="marfil"], body[data-tema="marfil"] {
+  --bg: #F8F5EE; --bg-profundo: #ECE6DA; --surface: rgba(255, 255, 255, 0.72);
+  --tinta: #1A1615; --media: #5E5550; --tenue: #8A8178;
+  --acento: #7D2229; --acento-suave: rgba(125, 34, 41, 0.14); --acento-hover: #61181E;
+  --halo: rgba(125, 34, 41, 0.08);
+  --borde: rgba(26, 22, 21, 0.10); --borde-fuerte: rgba(26, 22, 21, 0.24);
+  --modal-bg: #FAF7F2; --btn-inv-txt: #FFFFFF; --btn-ac-txt: #FFFFFF;
 }
-body[data-tema="grafito"] {
-  --bg: #121316; --bg-profundo: #0A0B0D; --surface: rgba(255, 255, 255, 0.035);
-  --tinta: #F4EFE6; --media: #A39E94; --tenue: #6E6B64;
-  --acento: #C85A38; --acento-suave: rgba(200, 90, 56, 0.15); --acento-hover: #B24B2B;
-  --borde: rgba(244, 239, 230, 0.10); --borde-fuerte: rgba(244, 239, 230, 0.24);
-  --nav-bg: rgba(18, 19, 22, 0.93); --modal-bg: #17181C; --btn-inv-txt: #121316;
-}
-body[data-tema="blanco"] {
-  --bg: #FFFFFF; --bg-profundo: #F3F4F6; --surface: #FAFAFB;
+
+/* 2. BLANCO PURO (Minimalista editorial) */
+:root[data-tema="blanco"], body[data-tema="blanco"] {
+  --bg: #FAFAFA; --bg-profundo: #EFEFF2; --surface: rgba(255, 255, 255, 0.84);
   --tinta: #111113; --media: #52525B; --tenue: #8B8B94;
-  --acento: #18181B; --acento-suave: rgba(24, 24, 27, 0.06); --acento-hover: #3F3F46;
-  --borde: rgba(17, 17, 19, 0.11); --borde-fuerte: rgba(17, 17, 19, 0.28);
-  --nav-bg: rgba(255, 255, 255, 0.94); --modal-bg: #FFFFFF; --btn-inv-txt: #FFFFFF;
+  --acento: #18181B; --acento-suave: rgba(24, 24, 27, 0.10); --acento-hover: #3F3F46;
+  --halo: rgba(24, 24, 27, 0.05);
+  --borde: rgba(17, 17, 19, 0.10); --borde-fuerte: rgba(17, 17, 19, 0.26);
+  --modal-bg: #FFFFFF; --btn-inv-txt: #FFFFFF; --btn-ac-txt: #FFFFFF;
 }
-body[data-tema="pizarra"] {
-  --bg: #101722; --bg-profundo: #090E16; --surface: rgba(255, 255, 255, 0.04);
+
+/* 3. GRAFITO NOCTURNO (Oscura moderna) */
+:root[data-tema="grafito"], body[data-tema="grafito"] {
+  --bg: #121316; --bg-profundo: #0A0B0D; --surface: rgba(255, 255, 255, 0.048);
+  --tinta: #F4EFE6; --media: #A39E94; --tenue: #6E6B64;
+  --acento: #C85A38; --acento-suave: rgba(200, 90, 56, 0.22); --acento-hover: #B24B2B;
+  --halo: rgba(200, 90, 56, 0.14);
+  --borde: rgba(244, 239, 230, 0.11); --borde-fuerte: rgba(244, 239, 230, 0.25);
+  --modal-bg: #17181C; --btn-inv-txt: #121316; --btn-ac-txt: #FFFFFF;
+}
+
+/* 4. AZUL PIZARRA (Oscura sobria) */
+:root[data-tema="pizarra"], body[data-tema="pizarra"] {
+  --bg: #101722; --bg-profundo: #090E16; --surface: rgba(255, 255, 255, 0.05);
   --tinta: #F1F5F9; --media: #9BA7B8; --tenue: #647185;
-  --acento: #C9A25F; --acento-suave: rgba(201, 162, 95, 0.14); --acento-hover: #B38D4B;
-  --borde: rgba(241, 245, 249, 0.10); --borde-fuerte: rgba(241, 245, 249, 0.25);
-  --nav-bg: rgba(16, 23, 34, 0.93); --modal-bg: #161F2D; --btn-inv-txt: #101722;
+  --acento: #C9A25F; --acento-suave: rgba(201, 162, 95, 0.20); --acento-hover: #B38D4B;
+  --halo: rgba(201, 162, 95, 0.13);
+  --borde: rgba(241, 245, 249, 0.11); --borde-fuerte: rgba(241, 245, 249, 0.25);
+  --modal-bg: #161F2D; --btn-inv-txt: #101722; --btn-ac-txt: #101722;
 }
-body[data-tema="musgo"] {
-  --bg: #141D18; --bg-profundo: #0B110E; --surface: rgba(255, 255, 255, 0.04);
+
+/* 5. VERDE MUSGO (Oscura orgánica) */
+:root[data-tema="musgo"], body[data-tema="musgo"] {
+  --bg: #141D18; --bg-profundo: #0B110E; --surface: rgba(255, 255, 255, 0.048);
   --tinta: #EFF3EE; --media: #9EAE9E; --tenue: #68786A;
-  --acento: #84A98C; --acento-suave: rgba(132, 169, 140, 0.14); --acento-hover: #6E9376;
+  --acento: #84A98C; --acento-suave: rgba(132, 169, 140, 0.20); --acento-hover: #6E9376;
+  --halo: rgba(132, 169, 140, 0.14);
   --borde: rgba(239, 243, 238, 0.11); --borde-fuerte: rgba(239, 243, 238, 0.25);
-  --nav-bg: rgba(20, 29, 24, 0.93); --modal-bg: #19241E; --btn-inv-txt: #141D18;
+  --modal-bg: #19241E; --btn-inv-txt: #141D18; --btn-ac-txt: #141D18;
+}
+
+/* 6. TABACO & BRONCE (Masculina oscura) */
+:root[data-tema="tabaco"], body[data-tema="tabaco"] {
+  --bg: #17120F; --bg-profundo: #0E0B09; --surface: rgba(255, 255, 255, 0.048);
+  --tinta: #F3ECE4; --media: #A8988B; --tenue: #74675C;
+  --acento: #C28554; --acento-suave: rgba(194, 133, 84, 0.22); --acento-hover: #A86F42;
+  --halo: rgba(194, 133, 84, 0.15);
+  --borde: rgba(243, 236, 228, 0.11); --borde-fuerte: rgba(243, 236, 228, 0.25);
+  --modal-bg: #1E1714; --btn-inv-txt: #17120F; --btn-ac-txt: #17120F;
+}
+
+/* 7. PIEDRA & MARINO (Masculina clara) */
+:root[data-tema="piedra"], body[data-tema="piedra"] {
+  --bg: #F2F4F7; --bg-profundo: #E3E7EE; --surface: rgba(255, 255, 255, 0.78);
+  --tinta: #111827; --media: #4B5563; --tenue: #7B8390;
+  --acento: #1E3A5F; --acento-suave: rgba(30, 58, 95, 0.14); --acento-hover: #152A47;
+  --halo: rgba(30, 58, 95, 0.09);
+  --borde: rgba(17, 24, 39, 0.10); --borde-fuerte: rgba(17, 24, 39, 0.24);
+  --modal-bg: #F8FAFC; --btn-inv-txt: #FFFFFF; --btn-ac-txt: #FFFFFF;
+}
+
+/* 8. ROSA VIEJO & CIRUELA (Femenina clara) */
+:root[data-tema="rosa"], body[data-tema="rosa"] {
+  --bg: #FAF3F4; --bg-profundo: #F0E3E6; --surface: rgba(255, 255, 255, 0.76);
+  --tinta: #24171C; --media: #6E5660; --tenue: #967E87;
+  --acento: #8E4157; --acento-suave: rgba(142, 65, 87, 0.14); --acento-hover: #743245;
+  --halo: rgba(142, 65, 87, 0.10);
+  --borde: rgba(36, 23, 28, 0.10); --borde-fuerte: rgba(36, 23, 28, 0.24);
+  --modal-bg: #FCF8F9; --btn-inv-txt: #FFFFFF; --btn-ac-txt: #FFFFFF;
+}
+
+/* 9. VINO & TERCIOPELO (Femenina oscura) */
+:root[data-tema="vino"], body[data-tema="vino"] {
+  --bg: #1A0E12; --bg-profundo: #10080B; --surface: rgba(255, 255, 255, 0.05);
+  --tinta: #F7EFF2; --media: #B69AA2; --tenue: #7E656D;
+  --acento: #D17B88; --acento-suave: rgba(209, 123, 136, 0.22); --acento-hover: #BA6572;
+  --halo: rgba(209, 123, 136, 0.16);
+  --borde: rgba(247, 239, 242, 0.11); --borde-fuerte: rgba(247, 239, 242, 0.25);
+  --modal-bg: #221318; --btn-inv-txt: #1A0E12; --btn-ac-txt: #1A0E12;
 }
 
 :root {
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --mono: 'Space Mono', monospace;
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 18px;
+  --radius-sm: 12px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--tinta); font-family: var(--sans); line-height: 1.65; overflow-x: hidden; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, var(--halo) 0%, transparent 50%),
+    radial-gradient(circle at 86% 72%, var(--halo) 0%, transparent 46%);
+  background-attachment: fixed;
+  color: var(--tinta);
+  font-family: var(--sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--tinta); }
 a { color: inherit; text-decoration: none; }
-.contenedor { max-width: 1060px; margin: 0 auto; padding: 40px 24px; position: relative; }
+.contenedor { max-width: 1060px; margin: 0 auto; padding: 54px 24px 40px 24px; position: relative; }
 
 .eyebrow {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
@@ -70,46 +140,58 @@ a { color: inherit; text-decoration: none; }
 .eyebrow::before { content: ''; width: 14px; height: 1px; background: var(--acento); }
 .titulo-seccion { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 1.1rem; font-weight: 600; }
 
-.glass { background: var(--surface); border: 1px solid var(--borde); border-radius: var(--radius); transition: transform .25s ease, border-color .25s ease; }
+/* VIDRIO ESMERILADO REAL (GLASSMORPHISM) */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
 .glass:hover { border-color: var(--borde-fuerte); }
 
+/* BOTONES PÍLDORA SUAVES Y MODERNOS */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 11px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase;
-  padding: 11px 20px; border-radius: var(--radius-sm); cursor: pointer;
-  border: 1px solid var(--borde-fuerte); background: transparent; color: var(--tinta); transition: all .2s ease;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .01em;
+  padding: 11px 22px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--borde-fuerte); background: var(--surface);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--tinta); transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
 }
-.btn:hover { background: var(--tinta); color: var(--btn-inv-txt); }
-.btn-acento { background: var(--acento); border-color: var(--acento); color: #fff; }
-.btn-acento:hover { background: var(--acento-hover); border-color: var(--acento-hover); color: #fff; }
-body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { color: #101722; font-weight: 700; }
-
-.top-nav {
-  padding: 14px 24px; border-bottom: 1px solid var(--borde); background: var(--nav-bg);
-  backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center;
-  position: sticky; top: 0; z-index: 50;
+.btn:hover { transform: translateY(-2px); background: var(--tinta); color: var(--btn-inv-txt); border-color: var(--tinta); }
+.btn-acento {
+  background: var(--acento); border-color: var(--acento); color: var(--btn-ac-txt);
+  box-shadow: 0 8px 22px var(--acento-suave);
 }
-.portal-brand { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--tinta); }
+.btn-acento:hover {
+  background: var(--acento-hover); border-color: var(--acento-hover); color: var(--btn-ac-txt);
+  box-shadow: 0 12px 28px var(--acento-suave);
+}
 
-.hero-autor-grid { display: grid; grid-template-columns: 270px 1fr; gap: 44px; align-items: center; margin: 18px 0 44px 0; }
+/* HERO AUTOR */
+.hero-autor-grid { display: grid; grid-template-columns: 270px 1fr; gap: 44px; align-items: center; margin: 10px 0 46px 0; }
 .autor-retrato-wrap {
   width: 100%; aspect-ratio: 1 / 1.15; border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--borde); background: var(--bg-profundo);
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.14);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 22px 44px rgba(0, 0, 0, 0.16);
 }
 .autor-retrato-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .autor-iniciales { font-family: var(--serif); font-size: 4.5rem; font-weight: 700; color: var(--acento); }
-.autor-nombre { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 8px; line-height: 1.04; font-weight: 600; }
+.autor-nombre { font-size: clamp(2.6rem, 5vw, 4.1rem); margin-bottom: 8px; line-height: 1.04; font-weight: 600; }
 .autor-sub { font-family: var(--mono); font-size: 11.5px; color: var(--media); margin-bottom: 14px; letter-spacing: .04em; }
-.autor-bio-destacada { font-family: var(--serif); font-size: 1.32rem; font-weight: 400; line-height: 1.65; color: var(--tinta); margin-bottom: 20px; }
+.autor-bio-destacada { font-family: var(--serif); font-size: 1.34rem; font-weight: 400; line-height: 1.65; color: var(--tinta); margin-bottom: 22px; }
 
 .redes-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
 .red-pill {
   display: inline-flex; align-items: center; gap: 7px;
-  font-family: var(--mono); font-size: 10.5px; padding: 7px 13px; border-radius: 999px;
-  border: 1px solid var(--borde); color: var(--tinta); background: var(--surface); transition: .2s;
+  font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--borde); color: var(--tinta); background: var(--surface);
+  backdrop-filter: blur(10px); transition: transform .18s ease, border-color .18s ease, color .18s ease;
 }
-.red-pill:hover { border-color: var(--acento); color: var(--acento); transform: translateY(-1px); }
+.red-pill:hover { border-color: var(--acento); color: var(--acento); transform: translateY(-2px); }
 .red-pill svg, .btn svg { flex-shrink: 0; }
 
 .modulo-radio {
@@ -119,12 +201,13 @@ body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { col
 
 .spotlight-proximo {
   padding: 32px; margin-bottom: 54px; border: 1px solid var(--acento) !important;
-  background: linear-gradient(180deg, var(--acento-suave), var(--surface)) !important;
+  background: linear-gradient(160deg, var(--acento-suave), var(--surface)) !important;
 }
 .spotlight-grid { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; }
 .spotlight-cover {
   width: 100%; aspect-ratio: 1 / 1.45; border-radius: var(--radius-sm); overflow: hidden;
   border: 1px solid var(--borde); background: var(--bg-profundo); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
 }
 .spotlight-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -189,7 +272,12 @@ body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { col
 }
 .modal-cerrar { position: absolute; top: 14px; right: 16px; background: transparent; border: none; color: var(--media); cursor: pointer; font-size: 22px; }
 
+footer { border-top: 1px solid var(--borde); padding: 34px 24px 40px 24px; text-align: center; margin-top: 64px; }
+.footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--tenue); }
+.footer-links a:hover { color: var(--acento); text-decoration: underline; }
+
 @media (max-width: 768px) {
+  .contenedor { padding: 34px 18px; }
   .hero-autor-grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
   .autor-retrato-wrap { max-width: 230px; margin: 0 auto; }
   .eyebrow { justify-content: center; }
@@ -200,14 +288,6 @@ body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { col
 </style>
 </head>
 <body data-tema="marfil">
-
-<div class="top-nav">
-  <a href="index.html" class="portal-brand" id="portalBrandTxt">EntreAutores</a>
-  <div style="display:flex;gap:8px;align-items:center;">
-    <a href="panel.html" class="btn" style="padding:7px 12px;font-size:10px;">Editar mi página</a>
-    <a href="index.html" class="btn" style="padding:7px 14px;font-size:10px;">← Directorio</a>
-  </div>
-</div>
 
 <div id="loader-autor" class="contenedor">
   <div class="skeleton-box sk-hero"></div>
@@ -318,8 +398,15 @@ body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { col
   </section>
 </main>
 
-<footer style="border-top:1px solid var(--borde);padding:34px 24px;text-align:center;margin-top:64px;">
-  <p id="pie-autor-txt" style="font-family:var(--mono);font-size:10.5px;color:var(--tenue);letter-spacing:.12em;">PÁGINA OFICIAL DE AUTOR · ENTREAUTORES</p>
+<footer>
+  <p id="pie-autor-txt" style="font-family:var(--mono);font-size:10.5px;color:var(--tenue);letter-spacing:.12em;">PÁGINA OFICIAL DE AUTOR</p>
+  <div class="footer-links">
+    <a href="index.html">EntreAutores</a>
+    <span>·</span>
+    <a href="index.html#directorio">Ver directorio</a>
+    <span>·</span>
+    <a href="panel.html">Editar mi página</a>
+  </div>
 </footer>
 
 <div class="modal-fondo" id="modal-autor" onclick="if(event.target===this)cerrarModal()">
@@ -330,13 +417,9 @@ body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { col
 </div>
 
 <script>
-// ============================================================================
-// CONFIGURACIÓN (Pegá exactamente la misma URL /exec que en index.html)
-// ============================================================================
 var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbwncV4BzPoiWwxKERympSEKHzDkDOojQhWrO6dvH9J3QmpwZnc9v6Q-V_qtyVWJTWMf/exec";
 var NOMBRE_PORTAL = "EntreAutores";
 
-// Íconos vectoriales puros (se adaptan automáticamente al color de cada tema)
 var ICONOS_SVG = {
   whatsapp:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.25-1.672-1.25-3.188 0-1.516.797-2.266 1.078-2.578.281-.312.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>',
   email:     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
@@ -363,18 +446,12 @@ function obtenerSlugDeUrl() {
   return "";
 }
 
-function urlSegura(url) {
-  var u = String(url || "").trim();
-  return /^https?:\/\//i.test(u) ? u : "";
-}
-function emailSeguro(em) {
-  var s = String(em || "").trim();
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : "";
-}
+function urlSegura(url) { var u = String(url || "").trim(); return /^https?:\/\//i.test(u) ? u : ""; }
+function emailSeguro(em) { var s = String(em || "").trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : ""; }
 function waSoloDigitos(wa) { return String(wa || "").replace(/\D/g, ""); }
 function inicialesDe(nombre) {
-  var partes = String(nombre || "A").trim().split(/\s+/);
-  return partes.length === 1 ? partes[0].slice(0, 2).toUpperCase() : (partes[0].charAt(0) + partes[partes.length - 1].charAt(0)).toUpperCase();
+  var p = String(nombre || "A").trim().split(/\s+/);
+  return p.length === 1 ? p[0].slice(0, 2).toUpperCase() : (p[0].charAt(0) + p[p.length - 1].charAt(0)).toUpperCase();
 }
 function crearEl(tag, cls, texto) {
   var node = document.createElement(tag);
@@ -394,32 +471,6 @@ function extraerYoutubeEmbed(url) {
 }
 
 function apiObtenerAutor(slug, ok, fail) {
-  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
-    setTimeout(function() {
-      ok({
-        slug: slug || "lucia-mendez",
-        nombre: "Lucía Méndez",
-        subtitulo: "Novela negra y suspenso · Córdoba, Argentina",
-        tema: "marfil",
-        bioCorta: "Narradora cordobesa. Explora los bordes de la memoria, los pueblos chicos y los secretos que nadie se anima a nombrar.",
-        bioCompleta: "Lucía Méndez nació en Córdoba en 1989. Publicó tres novelas de suspenso psicológico y participa activamente en ciclos de lectura independiente.\n\nSu primera obra, «La casa del dique», agotó dos ediciones independientes antes de llegar a formato digital.",
-        fotoUrl: "",
-        whatsapp: "5493510000000",
-        emailPublico: "",
-        redes: { instagram: "https://instagram.com/", threads: "https://threads.net/", x: "https://x.com/" },
-        libros: [{
-          titulo: "La casa del dique", estado_badge: "Disponible", precio: "$14.000 ARS / USD 4.99", portada_url: "",
-          sinopsis_corta: "Un verano seco deja al descubierto los cimientos de una vieja estancia sumergida, y con ellos un cuaderno que nadie reclamó en treinta años.",
-          sinopsis_larga: "Un verano seco deja al descubierto los cimientos de una vieja estancia sumergida, y con ellos un cuaderno que nadie reclamó en treinta años.\n\nClara regresa al valle solo para vender la propiedad de su tía, pero cada página del cuaderno apunta a nombres que todavía caminan por la plaza del pueblo.",
-          btn1_texto: "Comprar en Amazon", btn1_url: "https://www.amazon.com/", btn2_texto: "Pedir ejemplar impreso", btn2_url: ""
-        }],
-        escritos: [{ titulo: "Capítulo 1 (Fragmento)", texto: "El agua bajó tres metros antes de febrero. Nadie en el pueblo quiso acercarse a la orilla hasta que apareció la primera ventana de hierro oxidado." }],
-        bitacora: [], galeria: [], prensa: [], radioTexto: "", radioUrl: "", videoUrl: ""
-      });
-    }, 180);
-    return;
-  }
-
   fetch(URL_BACKEND_EXEC, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -437,9 +488,9 @@ function mostrarError(msg) {
   var loader = document.getElementById("loader-autor");
   loader.innerHTML = "";
   var box = crearEl("div", "glass");
-  box.style.cssText = "padding:34px;text-align:center;";
+  box.style.cssText = "padding:38px 28px;text-align:center;";
   var p = crearEl("p", "", msg);
-  p.style.cssText = "font-family:var(--mono);font-size:13px;margin-bottom:18px;";
+  p.style.cssText = "font-family:var(--mono);font-size:13px;margin-bottom:20px;";
   var back = crearEl("a", "btn btn-acento", "← Volver al directorio");
   back.href = "index.html";
   box.appendChild(p); box.appendChild(back);
@@ -448,10 +499,11 @@ function mostrarError(msg) {
 
 function renderizarAutor(a) {
   DATOS_AUTOR = a;
-  var temas = ["marfil", "grafito", "blanco", "pizarra", "musgo"];
-  document.body.dataset.tema = temas.indexOf(a.tema) !== -1 ? a.tema : "marfil";
-  document.getElementById("portalBrandTxt").textContent = NOMBRE_PORTAL;
-  document.title = (a.nombre || "Autor") + " — Página Oficial | " + NOMBRE_PORTAL;
+  var temas = ["marfil", "blanco", "grafito", "pizarra", "musgo", "tabaco", "piedra", "rosa", "vino"];
+  var temaFinal = temas.indexOf(a.tema) !== -1 ? a.tema : "marfil";
+  document.documentElement.dataset.tema = temaFinal;
+  document.body.dataset.tema = temaFinal;
+  document.title = (a.nombre || "Autor") + " — Página Oficial";
 
   var wrapRetrato = document.getElementById("autor-retrato-wrap");
   wrapRetrato.innerHTML = "";
@@ -493,18 +545,12 @@ function renderizarAutor(a) {
     btnsCont.appendChild(btnLib);
   }
 
-  // Redes sociales con tus íconos vectoriales
   var redesRow = document.getElementById("autor-redes-row");
   redesRow.innerHTML = "";
   var mapaRedes = [
-    ["instagram", "Instagram"],
-    ["threads",   "Threads"],
-    ["tiktok",    "TikTok"],
-    ["x",         "X"],
-    ["facebook",  "Facebook"],
-    ["youtube",   "YouTube"],
-    ["goodreads", "Goodreads"],
-    ["web",       "Sitio Web"]
+    ["instagram", "Instagram"], ["threads", "Threads"], ["tiktok", "TikTok"],
+    ["x", "X"], ["facebook", "Facebook"], ["youtube", "YouTube"],
+    ["goodreads", "Goodreads"], ["web", "Sitio Web"]
   ];
   var redesObj = a.redes || {};
   var countRedes = 0;
@@ -604,9 +650,9 @@ function abrirModalBitacora(idx) {
   var iurl = urlSegura(it.imagen_url);
   if (iurl) {
     var wrap = crearEl("div");
-    wrap.style.cssText = "text-align:center;background:var(--bg-profundo);border-radius:8px;margin-bottom:16px;padding:8px;";
+    wrap.style.cssText = "text-align:center;background:var(--bg-profundo);border-radius:10px;margin-bottom:16px;padding:8px;";
     var img = crearEl("img"); img.src = iurl;
-    img.style.cssText = "max-width:100%;max-height:60vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;";
+    img.style.cssText = "max-width:100%;max-height:60vh;object-fit:contain;display:block;margin:0 auto;border-radius:6px;";
     wrap.appendChild(img); cuerpo.appendChild(wrap);
   }
   var h = crearEl("h3", "", it.titulo || ""); h.style.cssText = "font-size:1.85rem;margin-bottom:8px;";
@@ -678,7 +724,7 @@ function abrirModalLibro(idx) {
   cuerpo.innerHTML = "";
   var head = crearEl("div"); head.style.cssText = "display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px;";
   var cov = crearEl("div");
-  cov.style.cssText = "width:126px;aspect-ratio:1/1.45;overflow:hidden;border-radius:6px;flex-shrink:0;border:1px solid var(--borde);background:var(--bg-profundo);display:flex;align-items:center;justify-content:center;";
+  cov.style.cssText = "width:126px;aspect-ratio:1/1.45;overflow:hidden;border-radius:8px;flex-shrink:0;border:1px solid var(--borde);background:var(--bg-profundo);display:flex;align-items:center;justify-content:center;";
   var purl = urlSegura(lib.portada_url);
   if (purl) { var img = crearEl("img"); img.src = purl; img.style.cssText = "width:100%;height:100%;object-fit:cover;"; cov.appendChild(img); }
   else { cov.appendChild(crearEl("div", "portada-fallback", lib.titulo || "")); }
@@ -730,7 +776,7 @@ function renderGaleria(fotos) {
       cuerpo.innerHTML = "";
       var wrap = crearEl("div"); wrap.style.textAlign = "center";
       var big = crearEl("img"); big.src = url;
-      big.style.cssText = "max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px;";
+      big.style.cssText = "max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px;";
       wrap.appendChild(big); cuerpo.appendChild(wrap);
       document.getElementById("modal-autor").classList.add("activo");
     });
@@ -760,7 +806,6 @@ function cerrarModal() { document.getElementById("modal-autor").classList.remove
 
 function iniciar() {
   var slug = obtenerSlugDeUrl();
-  if (!slug && (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0)) slug = "lucia-mendez";
   if (!slug) { mostrarError("No se indicó ningún perfil de autor en el enlace."); return; }
   apiObtenerAutor(slug, renderizarAutor, function(err) {
     mostrarError(err.message || "Este perfil de autor no está disponible.");

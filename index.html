@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EntreAutores — Tu casa oficial en internet como escritor</title>
+<meta name="description" content="Directorio y páginas oficiales para autores independientes. Biografía, catálogo de libros, muestra literaria y enlaces de venta sin abonos mensuales.">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F2EFE8;
+  --ink: #161618;
+  --muted: #646058;
+  --line: rgba(22, 22, 24, 0.11);
+  --line-strong: rgba(22, 22, 24, 0.24);
+  --accent: #2C3E50;
+  --accent-soft: rgba(44, 62, 80, 0.08);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.topbar-in {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 15px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-ghost {
+  padding: 8px 13px;
+  font-size: 10.5px;
+  background: transparent;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+/* HERO MINIMALISTA ATEMPORAL */
+.hero {
+  padding: 68px 0 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before { content: ''; width: 16px; height: 1px; background: var(--accent); }
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.06;
+  max-width: 780px;
+  margin-bottom: 18px;
+}
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.hero p {
+  font-size: 1.04rem;
+  color: var(--muted);
+  max-width: 630px;
+  margin-bottom: 28px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* 3 VENTAJAS CORTAS */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.feat-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: .14em;
+  margin-bottom: 6px;
+  display: block;
+}
+.feat-card h3 {
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.feat-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+
+/* DIRECTORIO EN GLOBITOS */
+.dir-sec { padding: 52px 0 70px 0; flex: 1; }
+.dir-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.dir-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.search-input {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--ink);
+  min-width: 240px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+
+.globos-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.globo-autor {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 20px 8px 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.globo-autor:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+}
+.globo-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.globo-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.globo-info { display: flex; flex-direction: column; min-width: 0; }
+.globo-nombre {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.globo-sub {
+  font-size: 0.77rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.globo-arrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+.estado-msg {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  padding: 16px 0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 24px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+
+@media (max-width: 780px) {
+  .features { grid-template-columns: 1fr; }
+  .hero { padding: 44px 0 34px 0; }
+  .globo-autor { width: 100%; }
+  .globo-sub { max-width: 100%; }
+  .globo-arrow { margin-left: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      <span id="brandName">EntreAutores</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#directorio" class="btn btn-ghost">Autores</a>
+      <a href="panel.html" class="btn btn-ghost">Soy autor · Editar mi página</a>
+      <a id="btnSolicitarTop" href="#" target="_blank" rel="noopener" class="btn btn-primary">Quiero mi página</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Directorio &amp; Páginas Oficiales</span>
+    <h1>Tu casa oficial en internet <em>como autor.</em></h1>
+    <p>
+      Reuní tu biografía, tu catálogo de libros con enlaces directos a Amazon, Mercado Libre o WhatsApp, muestra literaria, prensa y entrevistas en una dirección limpia y atemporal. Sin abonos mensuales ni configuraciones técnicas.
+    </p>
+    <div class="hero-actions">
+      <a id="btnSolicitarHero" href="#" target="_blank" rel="noopener" class="btn btn-primary">Solicitar mi página oficial →</a>
+      <a id="btnEjemploHero" href="autor.html?a=lucia-mendez" class="btn">Ver página de ejemplo</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feat-card">
+      <span class="feat-num">01 / INDEPENDIENTE</span>
+      <h3>Válido para cualquier sello</h3>
+      <p>No importa si publicaste en papel, Amazon KDP o autopublicación: tu espacio es neutral y tus enlaces apuntan directo a tus ventas.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-num">02 / AUTOGESTIÓN SIMPLE</span>
+      <h3>Tu propio panel privado</h3>
+      <p>Ingresás con tu clave única para sumar nuevos libros, poemas, notas de prensa, fotos o cambiar la paleta visual cuando quieras.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-num">03 / PAGO ÚNICO</span>
+      <h3>Sin hosting ni mensualidades</h3>
+      <p>Olvidate de pagar servidores o renovaciones técnicas todos los meses. Enlace prolijo listo para tu bio de Instagram y tarjetas.</p>
+    </div>
+  </section>
+
+  <section class="dir-sec" id="directorio">
+    <div class="dir-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px;">Red Activa</span>
+        <h2>Autores en el directorio</h2>
+      </div>
+      <input type="search" id="buscadorAutores" class="search-input" placeholder="Buscar autor o género…" oninput="filtrarAutores()">
+    </div>
+
+    <div id="globosContainer" class="globos-wrap">
+      <p class="estado-msg">Cargando directorio de autores…</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footerTxt">ENTREAUTORES · PLATAFORMA INDEPENDIENTE DE PÁGINAS DE AUTOR</span>
+</footer>
+
+<script>
+// ============================================================================
+// CONFIGURACIÓN PRINCIPAL (Cambiá URL_BACKEND_EXEC cuando despliegues Code.gs)
+// ============================================================================
+var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbwncV4BzPoiWwxKERympSEKHzDkDOojQhWrO6dvH9J3QmpwZnc9v6Q-V_qtyVWJTWMf/exec";
+var NOMBRE_PORTAL = "EntreAutores";
+var WHATSAPP_CONTACTO = "5493816545858";
+var USAR_URL_LIMPIA = false; // Cambiá a true solo cuando uses dominio propio con Cloudflare Pages (_redirects)
+
+var AUTORES_CACHE = [];
+
+function apiCall(fn, args, ok, fail) {
+  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
+    // Modo demostración local antes de conectar el Apps Script
+    setTimeout(function() {
+      ok([
+        {
+          slug: "lucia-mendez",
+          nombre: "Lucía Méndez",
+          subtitulo: "Novela negra y suspenso · Córdoba",
+          fotoUrl: ""
+        }
+      ]);
+    }, 200);
+    return;
+  }
+
+  fetch(URL_BACKEND_EXEC, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ fn: fn, args: args || [] })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res && res.exito) ok(res.data);
+    else fail(new Error((res && res.error) || "Error de servidor."));
+  })
+  .catch(fail);
+}
+
+function linkAutor(slug) {
+  var limpio = String(slug || "").replace(/[^a-z0-9-]/gi, "");
+  return USAR_URL_LIMPIA ? ("/" + limpio) : ("autor.html?a=" + encodeURIComponent(limpio));
+}
+
+function urlSegura(url) {
+  var u = String(url || "").trim();
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+
+function inicialesDe(nombre) {
+  var partes = String(nombre || "A").trim().split(/\s+/);
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return (partes[0].charAt(0) + partes[partes.length - 1].charAt(0)).toUpperCase();
+}
+
+function renderGlobos(lista) {
+  var cont = document.getElementById("globosContainer");
+  cont.innerHTML = "";
+
+  if (!lista || lista.length === 0) {
+    var msg = document.createElement("p");
+    msg.className = "estado-msg";
+    msg.textContent = "No se encontraron autores con ese criterio.";
+    cont.appendChild(msg);
+    return;
+  }
+
+  lista.forEach(function(a) {
+    var link = document.createElement("a");
+    link.className = "globo-autor";
+    link.href = linkAutor(a.slug);
+
+    var av = document.createElement("div");
+    av.className = "globo-avatar";
+    var foto = urlSegura(a.fotoUrl);
+    if (foto) {
+      var img = document.createElement("img");
+      img.src = foto;
+      img.alt = a.nombre || "Autor";
+      img.loading = "lazy";
+      av.appendChild(img);
+    } else {
+      av.textContent = inicialesDe(a.nombre || a.slug);
+    }
+
+    var info = document.createElement("div");
+    info.className = "globo-info";
+
+    var nom = document.createElement("span");
+    nom.className = "globo-nombre";
+    nom.textContent = a.nombre || a.slug;
+    info.appendChild(nom);
+
+    if (a.subtitulo) {
+      var sub = document.createElement("span");
+      sub.className = "globo-sub";
+      sub.textContent = a.subtitulo;
+      info.appendChild(sub);
+    }
+
+    var arr = document.createElement("span");
+    arr.className = "globo-arrow";
+    arr.textContent = "→";
+
+    link.appendChild(av);
+    link.appendChild(info);
+    link.appendChild(arr);
+    cont.appendChild(link);
+  });
+}
+
+function filtrarAutores() {
+  var q = String(document.getElementById("buscadorAutores").value || "").toLowerCase().trim();
+  if (!q) { renderGlobos(AUTORES_CACHE); return; }
+  var filtrados = AUTORES_CACHE.filter(function(a) {
+    return (String(a.nombre || "").toLowerCase().indexOf(q) !== -1) ||
+           (String(a.subtitulo || "").toLowerCase().indexOf(q) !== -1);
+  });
+  renderGlobos(filtrados);
+}
+
+function iniciarPortal() {
+  document.getElementById("brandName").textContent = NOMBRE_PORTAL;
+  document.getElementById("footerTxt").textContent = NOMBRE_PORTAL.toUpperCase() + " · DIRECTORIO Y PÁGINAS OFICIALES DE AUTOR";
+
+  var waMsg = encodeURIComponent("¡Hola! Vi " + NOMBRE_PORTAL + " y quiero consultar para tener mi página oficial de autor.");
+  var waUrl = "https://wa.me/" + WHATSAPP_CONTACTO.replace(/\D/g, "") + "?text=" + waMsg;
+  document.getElementById("btnSolicitarTop").href = waUrl;
+  document.getElementById("btnSolicitarHero").href = waUrl;
+
+  apiCall("listarDirectorioPublico", [], function(lista) {
+    AUTORES_CACHE = Array.isArray(lista) ? lista : [];
+    if (AUTORES_CACHE.length > 0) {
+      document.getElementById("btnEjemploHero").href = linkAutor(AUTORES_CACHE[0].slug);
+    }
+    renderGlobos(AUTORES_CACHE);
+  }, function() {
+    var cont = document.getElementById("globosContainer");
+    cont.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "estado-msg";
+    p.textContent = "No pudimos cargar el directorio en este momento. Reintentá en unos instantes.";
+    cont.appendChild(p);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", iniciarPortal);
+</script>
+</body>
+</html>

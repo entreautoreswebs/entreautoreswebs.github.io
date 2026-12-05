@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página Oficial de Autor — EntreAutores</title>
+<meta name="description" content="Página oficial de autor: obras publicadas, fragmentos, biografía y enlaces directos.">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root, body[data-tema="marfil"] {
+  --bg: #F7F4EE; --bg-profundo: #ECE6DA; --surface: #FFFFFF;
+  --tinta: #181715; --media: #5C574F; --tenue: #8A8378;
+  --acento: #8C4A32; --acento-suave: rgba(140, 74, 50, 0.08); --acento-hover: #733A25;
+  --borde: rgba(24, 23, 21, 0.11); --borde-fuerte: rgba(24, 23, 21, 0.25);
+  --nav-bg: rgba(247, 244, 238, 0.93); --modal-bg: #FFFFFF; --btn-inv-txt: #FFFFFF;
+}
+body[data-tema="grafito"] {
+  --bg: #121316; --bg-profundo: #0A0B0D; --surface: rgba(255, 255, 255, 0.035);
+  --tinta: #F4EFE6; --media: #A39E94; --tenue: #6E6B64;
+  --acento: #C85A38; --acento-suave: rgba(200, 90, 56, 0.15); --acento-hover: #B24B2B;
+  --borde: rgba(244, 239, 230, 0.10); --borde-fuerte: rgba(244, 239, 230, 0.24);
+  --nav-bg: rgba(18, 19, 22, 0.93); --modal-bg: #17181C; --btn-inv-txt: #121316;
+}
+body[data-tema="blanco"] {
+  --bg: #FFFFFF; --bg-profundo: #F3F4F6; --surface: #FAFAFB;
+  --tinta: #111113; --media: #52525B; --tenue: #8B8B94;
+  --acento: #18181B; --acento-suave: rgba(24, 24, 27, 0.06); --acento-hover: #3F3F46;
+  --borde: rgba(17, 17, 19, 0.11); --borde-fuerte: rgba(17, 17, 19, 0.28);
+  --nav-bg: rgba(255, 255, 255, 0.94); --modal-bg: #FFFFFF; --btn-inv-txt: #FFFFFF;
+}
+body[data-tema="pizarra"] {
+  --bg: #101722; --bg-profundo: #090E16; --surface: rgba(255, 255, 255, 0.04);
+  --tinta: #F1F5F9; --media: #9BA7B8; --tenue: #647185;
+  --acento: #C9A25F; --acento-suave: rgba(201, 162, 95, 0.14); --acento-hover: #B38D4B;
+  --borde: rgba(241, 245, 249, 0.10); --borde-fuerte: rgba(241, 245, 249, 0.25);
+  --nav-bg: rgba(16, 23, 34, 0.93); --modal-bg: #161F2D; --btn-inv-txt: #101722;
+}
+body[data-tema="musgo"] {
+  --bg: #141D18; --bg-profundo: #0B110E; --surface: rgba(255, 255, 255, 0.04);
+  --tinta: #EFF3EE; --media: #9EAE9E; --tenue: #68786A;
+  --acento: #84A98C; --acento-suave: rgba(132, 169, 140, 0.14); --acento-hover: #6E9376;
+  --borde: rgba(239, 243, 238, 0.11); --borde-fuerte: rgba(239, 243, 238, 0.25);
+  --nav-bg: rgba(20, 29, 24, 0.93); --modal-bg: #19241E; --btn-inv-txt: #141D18;
+}
+
+:root {
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--tinta); font-family: var(--sans); line-height: 1.65; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--tinta); }
+a { color: inherit; text-decoration: none; }
+.contenedor { max-width: 1060px; margin: 0 auto; padding: 40px 24px; position: relative; }
+
+.eyebrow {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--acento); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.eyebrow::before { content: ''; width: 14px; height: 1px; background: var(--acento); }
+.titulo-seccion { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 1.1rem; font-weight: 600; }
+
+.glass { background: var(--surface); border: 1px solid var(--borde); border-radius: var(--radius); transition: transform .25s ease, border-color .25s ease; }
+.glass:hover { border-color: var(--borde-fuerte); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 11px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: 11px 20px; border-radius: var(--radius-sm); cursor: pointer;
+  border: 1px solid var(--borde-fuerte); background: transparent; color: var(--tinta); transition: all .2s ease;
+}
+.btn:hover { background: var(--tinta); color: var(--btn-inv-txt); }
+.btn-acento { background: var(--acento); border-color: var(--acento); color: #fff; }
+.btn-acento:hover { background: var(--acento-hover); border-color: var(--acento-hover); color: #fff; }
+body[data-tema="pizarra"] .btn-acento, body[data-tema="musgo"] .btn-acento { color: #101722; font-weight: 700; }
+
+.top-nav {
+  padding: 14px 24px; border-bottom: 1px solid var(--borde); background: var(--nav-bg);
+  backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center;
+  position: sticky; top: 0; z-index: 50;
+}
+.portal-brand { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--tinta); }
+
+.hero-autor-grid { display: grid; grid-template-columns: 270px 1fr; gap: 44px; align-items: center; margin: 18px 0 44px 0; }
+.autor-retrato-wrap {
+  width: 100%; aspect-ratio: 1 / 1.15; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--borde); background: var(--bg-profundo);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.14);
+}
+.autor-retrato-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.autor-iniciales { font-family: var(--serif); font-size: 4.5rem; font-weight: 700; color: var(--acento); }
+.autor-nombre { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 8px; line-height: 1.04; font-weight: 600; }
+.autor-sub { font-family: var(--mono); font-size: 11.5px; color: var(--media); margin-bottom: 14px; letter-spacing: .04em; }
+.autor-bio-destacada { font-family: var(--serif); font-size: 1.32rem; font-weight: 400; line-height: 1.65; color: var(--tinta); margin-bottom: 20px; }
+
+.redes-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+.red-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 10.5px; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--borde); color: var(--tinta); background: var(--surface); transition: .2s;
+}
+.red-pill:hover { border-color: var(--acento); color: var(--acento); transform: translateY(-1px); }
+.red-pill svg, .btn svg { flex-shrink: 0; }
+
+.modulo-radio {
+  padding: 22px 26px; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px; margin-bottom: 44px; border-left: 4px solid var(--acento);
+}
+
+.spotlight-proximo {
+  padding: 32px; margin-bottom: 54px; border: 1px solid var(--acento) !important;
+  background: linear-gradient(180deg, var(--acento-suave), var(--surface)) !important;
+}
+.spotlight-grid { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; }
+.spotlight-cover {
+  width: 100%; aspect-ratio: 1 / 1.45; border-radius: var(--radius-sm); overflow: hidden;
+  border: 1px solid var(--borde); background: var(--bg-profundo); display: flex; align-items: center; justify-content: center;
+}
+.spotlight-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.timeline-track-wrap { position: relative; overflow-x: auto; padding: 32px 10px 22px 10px; scrollbar-width: thin; scrollbar-color: var(--acento) transparent; }
+.timeline-linea-continua { position: absolute; top: 72px; left: 20px; right: 20px; height: 2px; border-top: 2px dashed var(--acento); opacity: 0.45; z-index: 1; }
+.timeline-nodos-flex { display: flex; gap: 38px; position: relative; z-index: 2; width: max-content; }
+.timeline-nodo-item { display: flex; flex-direction: column; align-items: center; width: 140px; cursor: pointer; text-align: center; transition: transform .22s ease; }
+.timeline-nodo-item:hover { transform: translateY(-4px); }
+.timeline-circulo-img {
+  width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--acento); overflow: hidden;
+  background: var(--bg-profundo); margin-bottom: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.timeline-circulo-img img { width: 100%; height: 100%; object-fit: cover; }
+.timeline-nodo-titulo { font-size: 1.1rem; line-height: 1.25; color: var(--tinta); }
+
+.escritos-track-wrap, .libros-track-wrap { display: flex; gap: 22px; overflow-x: auto; padding: 10px 4px 22px 4px; scrollbar-width: thin; scrollbar-color: var(--acento) transparent; }
+.escrito-card { width: 310px; flex-shrink: 0; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; border-left: 3px solid var(--acento); }
+.escrito-cuerpo-preview {
+  font-family: var(--serif); font-size: 1.22rem; font-style: italic; font-weight: 400;
+  line-height: 1.75; color: var(--tinta); margin: 14px 0 18px 0;
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.card-libro { width: 270px; flex-shrink: 0; padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 3px solid var(--acento); }
+.libro-cover-wrap {
+  width: 100%; aspect-ratio: 1 / 1.45; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 16px;
+  border: 1px solid var(--borde); background: var(--bg-profundo); display: flex; align-items: center; justify-content: center;
+}
+.libro-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portada-fallback { padding: 18px; text-align: center; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--tinta); line-height: 1.2; }
+.precio-destacado-badge { font-family: var(--mono); font-size: 1.05rem; color: var(--acento); font-weight: 700; margin: 6px 0 10px 0; }
+
+.galeria-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 20px; }
+.galeria-item { aspect-ratio: 1 / 1; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--borde); cursor: pointer; background: var(--bg-profundo); }
+.galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.galeria-item:hover img { transform: scale(1.06); }
+
+.prensa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 18px; }
+.prensa-card { padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-left: 3px solid var(--acento); }
+.prensa-card:hover { transform: translateY(-2px); border-color: var(--acento); }
+.prensa-medio-badge { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--acento); margin-bottom: 6px; display: block; }
+
+.video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--borde); margin-top: 18px; background: #000; }
+.video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+.skeleton-box {
+  background: linear-gradient(90deg, rgba(128,128,128,0.08) 25%, rgba(128,128,128,0.16) 50%, rgba(128,128,128,0.08) 75%);
+  background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-sm);
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.sk-hero { height: 300px; border-radius: var(--radius); margin-bottom: 28px; }
+.sk-line { height: 20px; margin-bottom: 12px; }
+
+.modal-fondo {
+  display: none; position: fixed; inset: 0; background: rgba(10, 11, 13, 0.85);
+  backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-fondo.activo { display: flex; }
+.modal-caja {
+  max-width: 660px; width: 100%; padding: 32px; background: var(--modal-bg); color: var(--tinta);
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radius); position: relative; max-height: 90vh; overflow-y: auto;
+}
+.modal-cerrar { position: absolute; top: 14px; right: 16px; background: transparent; border: none; color: var(--media); cursor: pointer; font-size: 22px; }
+
+@media (max-width: 768px) {
+  .hero-autor-grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+  .autor-retrato-wrap { max-width: 230px; margin: 0 auto; }
+  .eyebrow { justify-content: center; }
+  .autor-botones, .redes-row { justify-content: center; }
+  .spotlight-grid { grid-template-columns: 1fr; text-align: center; }
+  .spotlight-cover { max-width: 180px; margin: 0 auto; }
+}
+</style>
+</head>
+<body data-tema="marfil">
+
+<div class="top-nav">
+  <a href="index.html" class="portal-brand" id="portalBrandTxt">EntreAutores</a>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="panel.html" class="btn" style="padding:7px 12px;font-size:10px;">Editar mi página</a>
+    <a href="index.html" class="btn" style="padding:7px 14px;font-size:10px;">← Directorio</a>
+  </div>
+</div>
+
+<div id="loader-autor" class="contenedor">
+  <div class="skeleton-box sk-hero"></div>
+  <div class="skeleton-box sk-line" style="width:50%;"></div>
+  <div class="skeleton-box sk-line" style="width:80%;"></div>
+</div>
+
+<main id="app-autor" style="display:none;">
+  <section class="contenedor">
+    <div class="hero-autor-grid">
+      <div class="autor-retrato-wrap" id="autor-retrato-wrap"></div>
+      <div>
+        <div class="eyebrow">Página Oficial de Autor</div>
+        <h1 class="autor-nombre" id="autor-nombre"></h1>
+        <div class="autor-sub" id="autor-subtitulo" style="display:none;"></div>
+        <p class="autor-bio-destacada" id="autor-bio-destacada"></p>
+        <div class="autor-botones" style="display:flex;gap:10px;flex-wrap:wrap;" id="autor-botones-contacto"></div>
+        <div class="redes-row" id="autor-redes-row" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div id="sec-radio" class="glass modulo-radio" style="display:none;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:26px;">🎙️</div>
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;">Audio &amp; Medios</span>
+          <h3 style="font-size:1.35rem;" id="radio-titulo-txt"></h3>
+        </div>
+      </div>
+      <a id="btn-radio-link" href="#" target="_blank" rel="noopener" class="btn btn-acento">Escuchar →</a>
+    </div>
+
+    <div id="sec-spotlight-proximo" class="glass spotlight-proximo" style="display:none;">
+      <div class="spotlight-grid">
+        <div class="spotlight-cover" id="spotlight-cover"></div>
+        <div>
+          <div class="eyebrow">Próximo Lanzamiento</div>
+          <h3 id="spotlight-titulo" style="font-size:2.1rem;margin-bottom:8px;"></h3>
+          <p id="spotlight-sinopsis" style="color:var(--media);font-size:0.95rem;line-height:1.68;margin-bottom:18px;"></p>
+          <a id="spotlight-btn-preventa" href="#" target="_blank" rel="noopener" class="btn btn-acento"></a>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-circuito" style="margin-top:64px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="eyebrow">Bitácora Visual &amp; Escenarios</div>
+          <h2 class="titulo-seccion" style="margin-bottom:0;">Lugares y Documentos</h2>
+        </div>
+        <span style="font-family:var(--mono);font-size:10.5px;color:var(--tenue);">← Deslizá horizontalmente →</span>
+      </div>
+      <div class="timeline-track-wrap">
+        <div class="timeline-linea-continua"></div>
+        <div id="circuito-canvas" class="timeline-nodos-flex"></div>
+      </div>
+    </div>
+
+    <div id="sec-escritos" style="margin-top:64px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="eyebrow">Muestra de Obra</div>
+          <h2 class="titulo-seccion" style="margin-bottom:0;">Poemas &amp; Fragmentos</h2>
+        </div>
+        <span style="font-family:var(--mono);font-size:10.5px;color:var(--tenue);">← Deslizá horizontalmente →</span>
+      </div>
+      <div id="escritos-canvas" class="escritos-track-wrap"></div>
+    </div>
+
+    <div id="libros-autor" style="margin-top:64px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="eyebrow">Obras Publicadas</div>
+          <h2 class="titulo-seccion" style="margin-bottom:0;">Catálogo de Libros</h2>
+        </div>
+        <span style="font-family:var(--mono);font-size:10.5px;color:var(--tenue);">← Deslizá para ver más títulos →</span>
+      </div>
+      <div id="grid-libros-autor" class="libros-track-wrap"></div>
+    </div>
+
+    <div id="sec-galeria-fotos" style="margin-top:64px;display:none;">
+      <div class="eyebrow">Archivo Fotográfico</div>
+      <h2 class="titulo-seccion">Registros &amp; Momentos</h2>
+      <div id="galeria-fotos-grid" class="galeria-grid"></div>
+    </div>
+
+    <div id="sec-video" style="margin-top:64px;display:none;">
+      <div class="eyebrow">Encuentros &amp; Diálogos</div>
+      <h2 class="titulo-seccion">Entrevista / Booktrailer</h2>
+      <div class="video-wrap">
+        <iframe id="iframe-video" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div id="sec-prensa" style="margin-top:64px;display:none;">
+      <div class="eyebrow">Prensa &amp; Medios</div>
+      <h2 class="titulo-seccion">Notas, Entrevistas y Reseñas</h2>
+      <div id="prensa-canvas" class="prensa-grid"></div>
+    </div>
+
+    <div id="sec-bio-extendida" style="margin-top:64px;display:none;">
+      <div class="glass" style="padding:36px 32px;">
+        <div class="eyebrow">Trayectoria</div>
+        <h2 style="font-size:2rem;margin-bottom:14px;">Acerca de <span id="nombre-bio-pie"></span></h2>
+        <p id="autor-bio-completa" style="color:var(--media);font-size:1.02rem;line-height:1.82;white-space:pre-line;"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top:1px solid var(--borde);padding:34px 24px;text-align:center;margin-top:64px;">
+  <p id="pie-autor-txt" style="font-family:var(--mono);font-size:10.5px;color:var(--tenue);letter-spacing:.12em;">PÁGINA OFICIAL DE AUTOR · ENTREAUTORES</p>
+</footer>
+
+<div class="modal-fondo" id="modal-autor" onclick="if(event.target===this)cerrarModal()">
+  <div class="modal-caja">
+    <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+    <div id="modal-cuerpo-autor"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// CONFIGURACIÓN (Pegá exactamente la misma URL /exec que en index.html)
+// ============================================================================
+var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbwncV4BzPoiWwxKERympSEKHzDkDOojQhWrO6dvH9J3QmpwZnc9v6Q-V_qtyVWJTWMf/exec";
+var NOMBRE_PORTAL = "EntreAutores";
+
+// Íconos vectoriales puros (se adaptan automáticamente al color de cada tema)
+var ICONOS_SVG = {
+  whatsapp:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.25-1.672-1.25-3.188 0-1.516.797-2.266 1.078-2.578.281-.312.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>',
+  email:     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  instagram: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+  threads:   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.523 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"/></svg>',
+  tiktok:    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>',
+  facebook:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>',
+  youtube:   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+  x:         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  goodreads: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  web:       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+};
+
+var DATOS_AUTOR = null;
+
+function obtenerSlugDeUrl() {
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get("a") || params.get("autor");
+  if (q) return q.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  var path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  if (path && path.indexOf(".html") === -1 && ["index", "autor", "panel", "admin"].indexOf(path) === -1) {
+    return path.split("/").pop().toLowerCase().replace(/[^a-z0-9-]/g, "");
+  }
+  return "";
+}
+
+function urlSegura(url) {
+  var u = String(url || "").trim();
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+function emailSeguro(em) {
+  var s = String(em || "").trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : "";
+}
+function waSoloDigitos(wa) { return String(wa || "").replace(/\D/g, ""); }
+function inicialesDe(nombre) {
+  var partes = String(nombre || "A").trim().split(/\s+/);
+  return partes.length === 1 ? partes[0].slice(0, 2).toUpperCase() : (partes[0].charAt(0) + partes[partes.length - 1].charAt(0)).toUpperCase();
+}
+function crearEl(tag, cls, texto) {
+  var node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (texto !== undefined && texto !== null) node.textContent = texto;
+  return node;
+}
+function ponerIconoYTexto(el, iconKey, texto) {
+  if (ICONOS_SVG[iconKey]) el.insertAdjacentHTML("beforeend", ICONOS_SVG[iconKey]);
+  el.appendChild(document.createTextNode(texto));
+}
+function extraerYoutubeEmbed(url) {
+  var u = urlSegura(url);
+  if (!u) return "";
+  var m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? ("https://www.youtube.com/embed/" + m[1]) : "";
+}
+
+function apiObtenerAutor(slug, ok, fail) {
+  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
+    setTimeout(function() {
+      ok({
+        slug: slug || "lucia-mendez",
+        nombre: "Lucía Méndez",
+        subtitulo: "Novela negra y suspenso · Córdoba, Argentina",
+        tema: "marfil",
+        bioCorta: "Narradora cordobesa. Explora los bordes de la memoria, los pueblos chicos y los secretos que nadie se anima a nombrar.",
+        bioCompleta: "Lucía Méndez nació en Córdoba en 1989. Publicó tres novelas de suspenso psicológico y participa activamente en ciclos de lectura independiente.\n\nSu primera obra, «La casa del dique», agotó dos ediciones independientes antes de llegar a formato digital.",
+        fotoUrl: "",
+        whatsapp: "5493510000000",
+        emailPublico: "",
+        redes: { instagram: "https://instagram.com/", threads: "https://threads.net/", x: "https://x.com/" },
+        libros: [{
+          titulo: "La casa del dique", estado_badge: "Disponible", precio: "$14.000 ARS / USD 4.99", portada_url: "",
+          sinopsis_corta: "Un verano seco deja al descubierto los cimientos de una vieja estancia sumergida, y con ellos un cuaderno que nadie reclamó en treinta años.",
+          sinopsis_larga: "Un verano seco deja al descubierto los cimientos de una vieja estancia sumergida, y con ellos un cuaderno que nadie reclamó en treinta años.\n\nClara regresa al valle solo para vender la propiedad de su tía, pero cada página del cuaderno apunta a nombres que todavía caminan por la plaza del pueblo.",
+          btn1_texto: "Comprar en Amazon", btn1_url: "https://www.amazon.com/", btn2_texto: "Pedir ejemplar impreso", btn2_url: ""
+        }],
+        escritos: [{ titulo: "Capítulo 1 (Fragmento)", texto: "El agua bajó tres metros antes de febrero. Nadie en el pueblo quiso acercarse a la orilla hasta que apareció la primera ventana de hierro oxidado." }],
+        bitacora: [], galeria: [], prensa: [], radioTexto: "", radioUrl: "", videoUrl: ""
+      });
+    }, 180);
+    return;
+  }
+
+  fetch(URL_BACKEND_EXEC, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ fn: "obtenerAutorPublico", args: [slug] })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res && res.exito) ok(res.data);
+    else fail(new Error((res && res.error) || "Autor no encontrado."));
+  })
+  .catch(fail);
+}
+
+function mostrarError(msg) {
+  var loader = document.getElementById("loader-autor");
+  loader.innerHTML = "";
+  var box = crearEl("div", "glass");
+  box.style.cssText = "padding:34px;text-align:center;";
+  var p = crearEl("p", "", msg);
+  p.style.cssText = "font-family:var(--mono);font-size:13px;margin-bottom:18px;";
+  var back = crearEl("a", "btn btn-acento", "← Volver al directorio");
+  back.href = "index.html";
+  box.appendChild(p); box.appendChild(back);
+  loader.appendChild(box);
+}
+
+function renderizarAutor(a) {
+  DATOS_AUTOR = a;
+  var temas = ["marfil", "grafito", "blanco", "pizarra", "musgo"];
+  document.body.dataset.tema = temas.indexOf(a.tema) !== -1 ? a.tema : "marfil";
+  document.getElementById("portalBrandTxt").textContent = NOMBRE_PORTAL;
+  document.title = (a.nombre || "Autor") + " — Página Oficial | " + NOMBRE_PORTAL;
+
+  var wrapRetrato = document.getElementById("autor-retrato-wrap");
+  wrapRetrato.innerHTML = "";
+  var foto = urlSegura(a.fotoUrl);
+  if (foto) {
+    var img = crearEl("img"); img.src = foto; img.alt = a.nombre || "Retrato del autor";
+    wrapRetrato.appendChild(img);
+  } else {
+    wrapRetrato.appendChild(crearEl("span", "autor-iniciales", inicialesDe(a.nombre)));
+  }
+
+  document.getElementById("autor-nombre").textContent = a.nombre || "";
+  if (a.subtitulo) {
+    var subEl = document.getElementById("autor-subtitulo");
+    subEl.textContent = a.subtitulo; subEl.style.display = "block";
+  }
+  document.getElementById("autor-bio-destacada").textContent = a.bioCorta || a.bioCompleta || "";
+
+  var btnsCont = document.getElementById("autor-botones-contacto");
+  btnsCont.innerHTML = "";
+  var waNum = waSoloDigitos(a.whatsapp);
+  if (waNum) {
+    var btnWa = crearEl("a", "btn btn-acento");
+    ponerIconoYTexto(btnWa, "whatsapp", "WhatsApp directo");
+    btnWa.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("¡Hola " + (a.nombre || "") + "! Te escribo desde tu página oficial.");
+    btnWa.target = "_blank"; btnWa.rel = "noopener";
+    btnsCont.appendChild(btnWa);
+  }
+  var mail = emailSeguro(a.emailPublico);
+  if (mail) {
+    var btnMail = crearEl("a", "btn");
+    ponerIconoYTexto(btnMail, "email", "Email");
+    btnMail.href = "mailto:" + mail;
+    btnsCont.appendChild(btnMail);
+  }
+  if (Array.isArray(a.libros) && a.libros.length > 0) {
+    var btnLib = crearEl("a", "btn", "Ver Libros ↓");
+    btnLib.href = "#libros-autor";
+    btnsCont.appendChild(btnLib);
+  }
+
+  // Redes sociales con tus íconos vectoriales
+  var redesRow = document.getElementById("autor-redes-row");
+  redesRow.innerHTML = "";
+  var mapaRedes = [
+    ["instagram", "Instagram"],
+    ["threads",   "Threads"],
+    ["tiktok",    "TikTok"],
+    ["x",         "X"],
+    ["facebook",  "Facebook"],
+    ["youtube",   "YouTube"],
+    ["goodreads", "Goodreads"],
+    ["web",       "Sitio Web"]
+  ];
+  var redesObj = a.redes || {};
+  var countRedes = 0;
+  mapaRedes.forEach(function(par) {
+    var link = urlSegura(redesObj[par[0]]);
+    if (link) {
+      var pill = crearEl("a", "red-pill");
+      ponerIconoYTexto(pill, par[0], par[1]);
+      pill.href = link; pill.target = "_blank"; pill.rel = "noopener";
+      redesRow.appendChild(pill);
+      countRedes++;
+    }
+  });
+  if (countRedes > 0) redesRow.style.display = "flex";
+
+  var radioLink = urlSegura(a.radioUrl);
+  if (radioLink) {
+    document.getElementById("sec-radio").style.display = "flex";
+    document.getElementById("radio-titulo-txt").textContent = a.radioTexto || "Espacio de Audio / Podcast";
+    document.getElementById("btn-radio-link").href = radioLink;
+  }
+
+  var libros = Array.isArray(a.libros) ? a.libros : [];
+  renderSpotlight(libros, a);
+  if (libros.length > 0) { renderLibros(libros); document.getElementById("libros-autor").style.display = "block"; }
+
+  var bitacora = Array.isArray(a.bitacora) ? a.bitacora : [];
+  if (bitacora.length > 0) { renderBitacora(bitacora); document.getElementById("sec-circuito").style.display = "block"; }
+
+  var escritos = Array.isArray(a.escritos) ? a.escritos : [];
+  if (escritos.length > 0) { renderEscritos(escritos); document.getElementById("sec-escritos").style.display = "block"; }
+
+  var galeria = Array.isArray(a.galeria) ? a.galeria.map(urlSegura).filter(Boolean) : [];
+  if (galeria.length > 0) { renderGaleria(galeria); document.getElementById("sec-galeria-fotos").style.display = "block"; }
+
+  var embed = extraerYoutubeEmbed(a.videoUrl);
+  if (embed) { document.getElementById("iframe-video").src = embed; document.getElementById("sec-video").style.display = "block"; }
+
+  var prensa = Array.isArray(a.prensa) ? a.prensa : [];
+  if (prensa.length > 0) { renderPrensa(prensa); document.getElementById("sec-prensa").style.display = "block"; }
+
+  if (a.bioCompleta) {
+    document.getElementById("nombre-bio-pie").textContent = a.nombre || "";
+    document.getElementById("autor-bio-completa").textContent = a.bioCompleta;
+    document.getElementById("sec-bio-extendida").style.display = "block";
+  }
+
+  document.getElementById("pie-autor-txt").textContent = ("PÁGINA OFICIAL DE " + (a.nombre || "AUTOR") + " · " + NOMBRE_PORTAL).toUpperCase();
+  document.getElementById("loader-autor").style.display = "none";
+  document.getElementById("app-autor").style.display = "block";
+}
+
+function renderSpotlight(libros, autor) {
+  var proximo = libros.find(function(l) {
+    var b = String(l.estado_badge || "").toLowerCase();
+    return b.indexOf("próxim") !== -1 || b.indexOf("proxim") !== -1 || b.indexOf("preventa") !== -1;
+  });
+  if (!proximo) return;
+  var cov = document.getElementById("spotlight-cover");
+  cov.innerHTML = "";
+  var purl = urlSegura(proximo.portada_url);
+  if (purl) { var img = crearEl("img"); img.src = purl; img.alt = proximo.titulo || ""; cov.appendChild(img); }
+  else { cov.appendChild(crearEl("div", "portada-fallback", proximo.titulo || "")); }
+
+  document.getElementById("spotlight-titulo").textContent = proximo.titulo || "";
+  document.getElementById("spotlight-sinopsis").textContent = proximo.sinopsis_corta || proximo.sinopsis_larga || "";
+  var btn = document.getElementById("spotlight-btn-preventa");
+  var b1u = urlSegura(proximo.btn1_url), waNum = waSoloDigitos(autor.whatsapp);
+  if (b1u) { btn.textContent = (proximo.btn1_texto || "Reservar preventa") + " →"; btn.href = b1u; }
+  else if (waNum) {
+    ponerIconoYTexto(btn, "whatsapp", "Reservar ejemplar de preventa →");
+    btn.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("¡Hola " + autor.nombre + '! Quisiera reservar "' + proximo.titulo + '".');
+  } else { btn.style.display = "none"; }
+  document.getElementById("sec-spotlight-proximo").style.display = "block";
+}
+
+function renderBitacora(items) {
+  var cont = document.getElementById("circuito-canvas");
+  cont.innerHTML = "";
+  items.forEach(function(it, idx) {
+    var card = crearEl("div", "timeline-nodo-item");
+    card.addEventListener("click", function() { abrirModalBitacora(idx); });
+    var circ = crearEl("div", "timeline-circulo-img");
+    var iurl = urlSegura(it.imagen_url);
+    if (iurl) { var img = crearEl("img"); img.src = iurl; img.alt = it.titulo || ""; circ.appendChild(img); }
+    else { circ.appendChild(crearEl("span", "", "📍")); }
+    card.appendChild(circ);
+    card.appendChild(crearEl("h4", "timeline-nodo-titulo", it.titulo || ""));
+    cont.appendChild(card);
+  });
+}
+
+function abrirModalBitacora(idx) {
+  var it = DATOS_AUTOR.bitacora[idx];
+  var cuerpo = document.getElementById("modal-cuerpo-autor");
+  cuerpo.innerHTML = "";
+  var iurl = urlSegura(it.imagen_url);
+  if (iurl) {
+    var wrap = crearEl("div");
+    wrap.style.cssText = "text-align:center;background:var(--bg-profundo);border-radius:8px;margin-bottom:16px;padding:8px;";
+    var img = crearEl("img"); img.src = iurl;
+    img.style.cssText = "max-width:100%;max-height:60vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;";
+    wrap.appendChild(img); cuerpo.appendChild(wrap);
+  }
+  var h = crearEl("h3", "", it.titulo || ""); h.style.cssText = "font-size:1.85rem;margin-bottom:8px;";
+  var p = crearEl("p", "", it.descripcion || ""); p.style.cssText = "color:var(--media);font-size:1.02rem;line-height:1.72;white-space:pre-line;";
+  cuerpo.appendChild(h); cuerpo.appendChild(p);
+  document.getElementById("modal-autor").classList.add("activo");
+}
+
+function renderEscritos(items) {
+  var cont = document.getElementById("escritos-canvas");
+  cont.innerHTML = "";
+  items.forEach(function(it, idx) {
+    var card = crearEl("div", "glass escrito-card");
+    var top = crearEl("div");
+    var ey = crearEl("span", "eyebrow", "Fragmento"); ey.style.marginBottom = "6px";
+    var h = crearEl("h3", "", it.titulo || ""); h.style.cssText = "font-size:1.55rem;margin-bottom:8px;";
+    var prev = crearEl("div", "escrito-cuerpo-preview", "«" + (it.texto || "") + "»");
+    top.appendChild(ey); top.appendChild(h); top.appendChild(prev);
+    var btn = crearEl("button", "btn btn-acento", "Leer completo →"); btn.style.width = "100%";
+    btn.addEventListener("click", function() { abrirModalEscrito(idx); });
+    card.appendChild(top); card.appendChild(btn);
+    cont.appendChild(card);
+  });
+}
+
+function abrirModalEscrito(idx) {
+  var it = DATOS_AUTOR.escritos[idx];
+  var cuerpo = document.getElementById("modal-cuerpo-autor");
+  cuerpo.innerHTML = "";
+  cuerpo.appendChild(crearEl("span", "eyebrow", "Lectura de Obra"));
+  var h = crearEl("h3", "", it.titulo || ""); h.style.cssText = "font-size:2.1rem;margin-bottom:16px;";
+  var txt = crearEl("div", "", it.texto || "");
+  txt.style.cssText = "font-family:var(--serif);font-size:1.32rem;font-style:italic;line-height:1.85;white-space:pre-line;padding:14px 0;border-top:1px solid var(--borde);";
+  var firma = crearEl("div", "", "— " + (DATOS_AUTOR.nombre || ""));
+  firma.style.cssText = "text-align:right;margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--acento);";
+  cuerpo.appendChild(h); cuerpo.appendChild(txt); cuerpo.appendChild(firma);
+  document.getElementById("modal-autor").classList.add("activo");
+}
+
+function renderLibros(libros) {
+  var cont = document.getElementById("grid-libros-autor");
+  cont.innerHTML = "";
+  libros.forEach(function(lib, idx) {
+    var card = crearEl("div", "glass card-libro");
+    var top = crearEl("div");
+    var cov = crearEl("div", "libro-cover-wrap");
+    var purl = urlSegura(lib.portada_url);
+    if (purl) { var img = crearEl("img"); img.src = purl; img.alt = lib.titulo || "Portada"; cov.appendChild(img); }
+    else { cov.appendChild(crearEl("div", "portada-fallback", lib.titulo || "Sin título")); }
+    top.appendChild(cov);
+    if (lib.estado_badge) { var b = crearEl("span", "eyebrow", lib.estado_badge); b.style.marginBottom = "6px"; top.appendChild(b); }
+    var h = crearEl("h3", "", lib.titulo || ""); h.style.cssText = "font-size:1.55rem;margin-bottom:4px;line-height:1.2;";
+    top.appendChild(h);
+    if (lib.precio) top.appendChild(crearEl("div", "precio-destacado-badge", lib.precio));
+    var sin = crearEl("p", "", lib.sinopsis_corta || lib.sinopsis_larga || "");
+    sin.style.cssText = "color:var(--media);font-size:0.88rem;line-height:1.5;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;";
+    top.appendChild(sin);
+    var btn = crearEl("button", "btn btn-acento", "Ver Sinopsis & Opciones →"); btn.style.width = "100%";
+    btn.addEventListener("click", function() { abrirModalLibro(idx); });
+    card.appendChild(top); card.appendChild(btn);
+    cont.appendChild(card);
+  });
+}
+
+function abrirModalLibro(idx) {
+  var lib = DATOS_AUTOR.libros[idx];
+  var autor = DATOS_AUTOR;
+  var cuerpo = document.getElementById("modal-cuerpo-autor");
+  cuerpo.innerHTML = "";
+  var head = crearEl("div"); head.style.cssText = "display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px;";
+  var cov = crearEl("div");
+  cov.style.cssText = "width:126px;aspect-ratio:1/1.45;overflow:hidden;border-radius:6px;flex-shrink:0;border:1px solid var(--borde);background:var(--bg-profundo);display:flex;align-items:center;justify-content:center;";
+  var purl = urlSegura(lib.portada_url);
+  if (purl) { var img = crearEl("img"); img.src = purl; img.style.cssText = "width:100%;height:100%;object-fit:cover;"; cov.appendChild(img); }
+  else { cov.appendChild(crearEl("div", "portada-fallback", lib.titulo || "")); }
+
+  var info = crearEl("div"); info.style.cssText = "flex:1;min-width:180px;";
+  if (lib.estado_badge) { var b = crearEl("span", "eyebrow", lib.estado_badge); b.style.marginBottom = "6px"; info.appendChild(b); }
+  var h = crearEl("h3", "", lib.titulo || ""); h.style.cssText = "font-size:1.95rem;margin-bottom:6px;line-height:1.15;";
+  var autP = crearEl("p", "", "Autor: " + (autor.nombre || "")); autP.style.cssText = "font-family:var(--mono);font-size:11.5px;color:var(--acento);margin-bottom:8px;";
+  info.appendChild(h); info.appendChild(autP);
+  if (lib.precio) { var pr = crearEl("div", "", lib.precio); pr.style.cssText = "font-family:var(--mono);font-size:1.25rem;color:var(--acento);font-weight:700;"; info.appendChild(pr); }
+  head.appendChild(cov); head.appendChild(info);
+
+  var sin = crearEl("div", "", lib.sinopsis_larga || lib.sinopsis_corta || "Sinopsis en preparación.");
+  sin.style.cssText = "color:var(--media);font-size:0.95rem;line-height:1.75;margin-bottom:22px;white-space:pre-line;border-top:1px solid var(--borde);padding-top:14px;";
+  cuerpo.appendChild(head); cuerpo.appendChild(sin);
+
+  var btnsBox = crearEl("div"); btnsBox.style.cssText = "display:flex;flex-direction:column;gap:10px;";
+  var b1u = urlSegura(lib.btn1_url), b2u = urlSegura(lib.btn2_url), waNum = waSoloDigitos(autor.whatsapp);
+  if (b1u) {
+    var a1 = crearEl("a", "btn btn-acento", (lib.btn1_texto || "Conseguir ejemplar") + " →");
+    a1.href = b1u; a1.target = "_blank"; a1.rel = "noopener"; a1.style.width = "100%";
+    btnsBox.appendChild(a1);
+  }
+  if (b2u) {
+    var a2 = crearEl("a", "btn", (lib.btn2_texto || "Más información") + " →");
+    a2.href = b2u; a2.target = "_blank"; a2.rel = "noopener"; a2.style.width = "100%";
+    btnsBox.appendChild(a2);
+  } else if (waNum && (lib.btn2_texto || !b1u)) {
+    var waMsg = "¡Hola " + autor.nombre + '! Te contacto desde tu página oficial por tu libro "' + lib.titulo + '"' + (lib.precio ? " (" + lib.precio + ")" : "") + ".";
+    var awa = crearEl("a", b1u ? "btn" : "btn btn-acento");
+    ponerIconoYTexto(awa, "whatsapp", (lib.btn2_texto || "Pedir ejemplar por WhatsApp") + " →");
+    awa.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(waMsg);
+    awa.target = "_blank"; awa.rel = "noopener"; awa.style.width = "100%";
+    btnsBox.appendChild(awa);
+  }
+  cuerpo.appendChild(btnsBox);
+  document.getElementById("modal-autor").classList.add("activo");
+}
+
+function renderGaleria(fotos) {
+  var cont = document.getElementById("galeria-fotos-grid");
+  cont.innerHTML = "";
+  fotos.forEach(function(url) {
+    var item = crearEl("div", "galeria-item");
+    var img = crearEl("img"); img.src = url; img.alt = "Registro fotográfico"; img.loading = "lazy";
+    item.appendChild(img);
+    item.addEventListener("click", function() {
+      var cuerpo = document.getElementById("modal-cuerpo-autor");
+      cuerpo.innerHTML = "";
+      var wrap = crearEl("div"); wrap.style.textAlign = "center";
+      var big = crearEl("img"); big.src = url;
+      big.style.cssText = "max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px;";
+      wrap.appendChild(big); cuerpo.appendChild(wrap);
+      document.getElementById("modal-autor").classList.add("activo");
+    });
+    cont.appendChild(item);
+  });
+}
+
+function renderPrensa(items) {
+  var cont = document.getElementById("prensa-canvas");
+  cont.innerHTML = "";
+  items.forEach(function(p) {
+    var link = urlSegura(p.url);
+    if (!link) return;
+    var card = crearEl("a", "glass prensa-card");
+    card.href = link; card.target = "_blank"; card.rel = "noopener";
+    var left = crearEl("div");
+    left.appendChild(crearEl("span", "prensa-medio-badge", "🎙️ " + (p.medio || "Prensa")));
+    var h = crearEl("h4", "", p.titulo || ""); h.style.cssText = "font-size:1.12rem;line-height:1.35;";
+    left.appendChild(h);
+    var arr = crearEl("span", "", "↗"); arr.style.cssText = "font-family:var(--mono);font-size:16px;color:var(--acento);flex-shrink:0;";
+    card.appendChild(left); card.appendChild(arr);
+    cont.appendChild(card);
+  });
+}
+
+function cerrarModal() { document.getElementById("modal-autor").classList.remove("activo"); }
+
+function iniciar() {
+  var slug = obtenerSlugDeUrl();
+  if (!slug && (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0)) slug = "lucia-mendez";
+  if (!slug) { mostrarError("No se indicó ningún perfil de autor en el enlace."); return; }
+  apiObtenerAutor(slug, renderizarAutor, function(err) {
+    mostrarError(err.message || "Este perfil de autor no está disponible.");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", iniciar);
+</script>
+</body>
+</html>
